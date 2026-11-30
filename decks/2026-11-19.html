@@ -710,16 +710,16 @@ h4,.h4{font-size:22px;line-height:1.3;font-weight:600;margin:0 0 8px}
     <span class="label">이번 주 원문 네 건</span>
     <h2 class="title">BIM 데이터를 <em>다음 단계로 넘기는</em> 연구가 이어졌습니다</h2>
     <div class="toc anim-stagger-list" data-anim="stagger-list">
-      <div class="item"><div class="no">①</div><div><h3>IFC 편집 에이전트</h3><p>검증 체커 네 개의 판정을 훈련에 그대로 반영해 IFC 수정 성공률을 끌어올린 연구입니다.</p></div></div>
-      <div class="item"><div class="no">②</div><div><h3>FLOORA</h3><p>0.6B 크기의 건축 설계 전용 언어모델이 더 큰 범용 모델보다 좋은 평가를 받았습니다.</p></div></div>
-      <div class="item"><div class="no">③</div><div><h3>DM-BIM-BEM 파이프라인</h3><p>초기 설계의 비정형 모델을 BIM과 에너지모델로 자동 변환하는 과정을 제시했습니다.</p></div></div>
-      <div class="item"><div class="no">④</div><div><h3>BIM 디지털트윈 국책과제</h3><p>약 153억원 규모로 건물 운영 단계에서 BIM 디지털트윈을 실증하는 과제가 시작됐습니다.</p></div></div>
+      <div class="item"><div class="no">01</div><div><h3>IFC 편집 에이전트</h3><p>검증 체커 네 개의 판정을 훈련에 그대로 반영해 IFC 수정 성공률을 끌어올린 연구입니다.</p></div></div>
+      <div class="item"><div class="no">02</div><div><h3>FLOORA</h3><p>0.6B 크기의 건축 설계 전용 언어모델이 더 큰 범용 모델보다 좋은 평가를 받았습니다.</p></div></div>
+      <div class="item"><div class="no">03</div><div><h3>DM-BIM-BEM 파이프라인</h3><p>초기 설계의 비정형 모델을 BIM과 에너지모델로 자동 변환하는 과정을 제시했습니다.</p></div></div>
+      <div class="item"><div class="no">04</div><div><h3>BIM 디지털트윈 국책과제</h3><p>약 153억원 규모로 건물 운영 단계에서 BIM 디지털트윈을 실증하는 과제가 시작됐습니다.</p></div></div>
     </div>
     <p class="goal">논문 세 편은 arXiv 원문을, 국책과제는 국내 보도 두 건을 직접 확인해 정리했습니다.</p>
     <div class="pg">2</div>
   </section>
-  <section class="slide" data-title="① IFC 편집 에이전트 / 무엇을 했나">
-    <span class="label">① IFC 편집 에이전트 / 무엇을 했나</span>
+  <section class="slide" data-title="1. IFC 편집 에이전트 / 무엇을 했나">
+    <span class="label">1. IFC 편집 에이전트 / 무엇을 했나</span>
     <h2 class="title">편집 결과를 <em>체커 네 개</em>로 검증하며 모델을 훈련했습니다</h2>
     <div class="split">
       <div class="figure"><svg viewBox="0 0 600 380" role="img" aria-label="IfcGym 편집과 체커 검증, 훈련 반영 흐름"> <rect x="20" y="40" width="150" height="86" rx="14" fill="#17212b"/> <text x="95" y="78" fill="#fff" font-size="22" font-weight="700" text-anchor="middle">언어모델</text> <text x="95" y="106" fill="#9fbde6" font-size="17" text-anchor="middle">Qwen3.5 9B/27B</text> <path d="M170 83 H222" stroke="#7d8893" stroke-width="4" marker-end="url(#ar)"/> <rect x="226" y="40" width="160" height="86" rx="14" fill="#1e56a0"/> <text x="306" y="78" fill="#fff" font-size="22" font-weight="700" text-anchor="middle">IfcGym</text> <text x="306" y="106" fill="#dbe7f6" font-size="17" text-anchor="middle">코드로 IFC 직접 편집</text> <path d="M386 83 H436" stroke="#7d8893" stroke-width="4" marker-end="url(#ar)"/> <g font-size="18" font-weight="700" text-anchor="middle"> <rect x="440" y="20" width="140" height="40" rx="8" fill="#e8edeb"/><text x="510" y="47" fill="#17212b">유효성</text> <rect x="440" y="66" width="140" height="40" rx="8" fill="#e8edeb"/><text x="510" y="93" fill="#17212b">의도 부합</text> <rect x="440" y="112" width="140" height="40" rx="8" fill="#e8edeb"/><text x="510" y="139" fill="#17212b">종속성 처리</text> <rect x="440" y="158" width="140" height="40" rx="8" fill="#e8edeb"/><text x="510" y="185" fill="#17212b">무관 요소 보존</text> </g> <path d="M510 202 V300 H95 V132" fill="none" stroke="#0e6b6b" stroke-width="5" stroke-dasharray="12 8" marker-end="url(#ar2)"/> <rect x="170" y="276" width="270" height="50" rx="25" fill="#0e6b6b"/> <text x="305" y="309" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">판정 결과 → SFT + GRPO 훈련</text> <defs> <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#7d8893"/></marker> <marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0e6b6b"/></marker> </defs> </svg></div>
@@ -732,8 +732,8 @@ h4,.h4{font-size:22px;line-height:1.3;font-weight:600;margin:0 0 8px}
     <p class="fn">※ 원문: Jiaxin Zhang 외 4인(난창대학교/충칭대학교/오사카대학교), “Learning to Edit IFC Building Models”, arXiv 2611.22307 (2026. 11. 17. 공개)</p>
     <div class="pg">3</div>
   </section>
-  <section class="slide" data-title="① IFC 편집 에이전트 / 결과">
-    <span class="label">① IFC 편집 에이전트 / 결과</span>
+  <section class="slide" data-title="1. IFC 편집 에이전트 / 결과">
+    <span class="label">1. IFC 편집 에이전트 / 결과</span>
     <h2 class="title">자체 벤치마크 성공률은 <em>86.78%</em>, 공개 벤치마크는 55점 안팎이었습니다</h2>
     <table class="tbl">
       <thead><tr><th>벤치마크</th><th>모델</th><th class="num">결과</th><th>비교 기준</th></tr></thead>
@@ -749,16 +749,16 @@ h4,.h4{font-size:22px;line-height:1.3;font-weight:600;margin:0 0 8px}
     <p class="fn">※ BIM-Edit 점수는 논문 자체 채점기로 낸 값이라 공식 평가와 직접 비교하기 어렵다고 원문이 밝혔습니다. 출처: arXiv 2611.22307 표 5/6</p>
     <div class="pg">4</div>
   </section>
-  <section class="slide" data-title="② FLOORA / 건축 설계 전용 언어모델">
-    <span class="label">② FLOORA / 건축 설계 전용 언어모델</span>
+  <section class="slide" data-title="2. FLOORA / 건축 설계 전용 언어모델">
+    <span class="label">2. FLOORA / 건축 설계 전용 언어모델</span>
     <h2 class="title">0.6B 전용 모델이 <em>더 큰 범용 모델</em>을 앞섰습니다</h2>
     <div class="chart"><svg viewBox="0 0 1600 430" role="img" aria-label="0.6B 전용 모델이 더 큰 범용 모델을 앞섰습니다"><line x1="360" y1="20" x2="360" y2="370" stroke="#d5dce2" stroke-width="2"/><text x="360" y="408" font-size="22" fill="#7d8893" text-anchor="middle">0</text><line x1="655" y1="20" x2="655" y2="370" stroke="#d5dce2" stroke-width="2" stroke-dasharray="6 8"/><text x="655" y="408" font-size="22" fill="#7d8893" text-anchor="middle">25</text><line x1="950" y1="20" x2="950" y2="370" stroke="#d5dce2" stroke-width="2" stroke-dasharray="6 8"/><text x="950" y="408" font-size="22" fill="#7d8893" text-anchor="middle">50</text><line x1="1245" y1="20" x2="1245" y2="370" stroke="#d5dce2" stroke-width="2" stroke-dasharray="6 8"/><text x="1245" y="408" font-size="22" fill="#7d8893" text-anchor="middle">75</text><line x1="1540" y1="20" x2="1540" y2="370" stroke="#d5dce2" stroke-width="2" stroke-dasharray="6 8"/><text x="1540" y="408" font-size="22" fill="#7d8893" text-anchor="middle">100%</text><text x="336" y="86" font-size="26" fill="#17212b" text-anchor="end">실제 건물 승률</text><rect x="360" y="50" width="1086" height="52" rx="6" fill="#1e56a0"/><text x="1462" y="87" font-size="28" font-weight="800" fill="#1e56a0">최대 92.0%</text><text x="336" y="196" font-size="26" fill="#17212b" text-anchor="end">합성 건물 승률</text><rect x="360" y="160" width="1133" height="52" rx="6" fill="#1e56a0"/><text x="1509" y="197" font-size="28" font-weight="800" fill="#1e56a0">96.0%</text><text x="336" y="306" font-size="26" fill="#17212b" text-anchor="end">사람 평가 1위</text><rect x="360" y="270" width="1054" height="52" rx="6" fill="#1e56a0"/><text x="1430" y="307" font-size="28" font-weight="800" fill="#1e56a0">89.3%</text></svg><p class="cap">승률: 비전언어모델 심사 기준으로 더 큰 범용 모델과 비교 / 사람 평가: 최고 모델로 뽑힌 비율</p></div>
     <div class="lens"><span>구조화된 산출물이 필요한 설계 보조 기능은 거대 범용 모델 대신 작은 전용 모델 경로도 함께 검토할 만합니다.</span></div>
     <p class="fn">※ 원문: Sahand Rezaei-Shoshtari 외 16인(Autodesk Research), “FLOORA”, arXiv 2609.36064 (2026. 9. 28. 공개)</p>
     <div class="pg">5</div>
   </section>
-  <section class="slide" data-title="③ DM-BIM-BEM 파이프라인 / Advanced Engineerin">
-    <span class="label">③ DM-BIM-BEM 파이프라인 / Advanced Engineering Informatics 75권</span>
+  <section class="slide" data-title="3. DM-BIM-BEM 파이프라인 / Advanced Engineeri">
+    <span class="label">3. DM-BIM-BEM 파이프라인 / Advanced Engineering Informatics 75권</span>
     <h2 class="title">초기 설계 모델이 <em>네 단계</em>를 거쳐 BIM과 에너지모델로 바뀝니다</h2>
     <div class="dg"><svg role="img" class="dg-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1466 133" font-family="Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif"><defs></defs><path transform="translate(6.98 13.96)" d="M0 0H338.62L370.04 52.36L338.62 104.73H0Z" fill="#1e56a0" stroke="none" fill-rule="evenodd"/><text data-slot="1" data-box="10.5,15.4,363.1,101.9" data-size="32.0" data-align="middle" data-anchor="middle" font-size="32.0" font-weight="400" fill="#ffffff" text-anchor="middle"><tspan x="192.05" y="55.47">STEP 1</tspan><tspan x="192.05" y="97.71">기하 정제</tspan></text><path transform="translate(363.05 13.96)" d="M0 0H338.62L370.04 52.36L338.62 104.73H0L31.42 52.36Z" fill="#2a63ad" stroke="none" fill-rule="evenodd"/><text data-slot="2" data-box="366.5,15.4,363.1,101.9" data-size="32.0" data-align="middle" data-anchor="middle" font-size="32.0" font-weight="400" fill="#ffffff" text-anchor="middle"><tspan x="548.05" y="55.47">STEP 2</tspan><tspan x="548.05" y="97.71">공간 자동 생성</tspan></text><path transform="translate(719.13 13.96)" d="M0 0H338.62L370.04 52.36L338.62 104.73H0L31.42 52.36Z" fill="#3870ba" stroke="none" fill-rule="evenodd"/><text data-slot="3" data-box="722.6,15.4,363.1,101.9" data-size="32.0" data-align="middle" data-anchor="middle" font-size="32.0" font-weight="400" fill="#ffffff" text-anchor="middle"><tspan x="904.15" y="55.47">STEP 3</tspan><tspan x="904.15" y="97.71">위상 추출</tspan></text><path transform="translate(1075.20 13.96)" d="M0 0H338.62L370.04 52.36L338.62 104.73H0L31.42 52.36Z" fill="#4a7dc6" stroke="none" fill-rule="evenodd"/><text data-slot="4" data-box="1078.7,15.4,363.1,101.9" data-size="32.0" data-align="middle" data-anchor="middle" font-size="32.0" font-weight="400" fill="#ffffff" text-anchor="middle"><tspan x="1260.25" y="55.47">STEP 4</tspan><tspan x="1260.25" y="97.71">지식모델링</tspan></text></svg></div>
     <div class="dg-cols chev anim-stagger-list" data-anim="stagger-list" style="--n:4"><p>설계 초기의 비정형(B-rep) 모델에서 겹치거나 끊긴 형상을 먼저 정리합니다.</p><p>정리된 형상에서 여러 자동 전략으로 실(공간)을 만들어 냅니다.</p><p>공간과 부재가 어떻게 맞닿아 있는지를 그래프 구조로 뽑아냅니다.</p><p>온톨로지에 맞춘 BIM을 만들고, 이를 EnergyPlus 에너지모델과 양방향으로 바꿉니다.</p></div>
@@ -766,8 +766,8 @@ h4,.h4{font-size:22px;line-height:1.3;font-weight:600;margin:0 0 8px}
     <p class="fn">※ 원문: Jun Xiao, Borong Lin 외, arXiv 2601.16813 (2026. 1. 제출, 7. 개정) / 검증: 매개변수형, 스케치 기반, 실제 건물 데이터셋</p>
     <div class="pg">6</div>
   </section>
-  <section class="slide" data-title="④ 국내 / BIM 디지털트윈 건물에너지 국책과제">
-    <span class="label">④ 국내 / BIM 디지털트윈 건물에너지 국책과제</span>
+  <section class="slide" data-title="4. 국내 / BIM 디지털트윈 건물에너지 국책과제">
+    <span class="label">4. 국내 / BIM 디지털트윈 건물에너지 국책과제</span>
     <h2 class="title">약 153억원 과제가 <em>운영 단계</em>에서 BIM 디지털트윈을 실증합니다</h2>
     <div class="kpis" style="--n:3">
       <div class="kpi"><div class="k">총 연구개발비</div><div class="v">153<small>억원</small></div><p>주관기관 이에이트(E8)를 비롯해 한화 등 10개 업체/기관이 참여합니다.</p></div>
@@ -781,7 +781,7 @@ h4,.h4{font-size:22px;line-height:1.3;font-weight:600;margin:0 0 8px}
   <section class="slide" data-title="네 건을 함께 보면">
     <span class="label">네 건을 함께 보면</span>
     <h2 class="title">모두 BIM 데이터를 <em>다음 단계로 자동으로</em> 넘기는 연구입니다</h2>
-    <div class="dg"><svg role="img" class="dg-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1794 286" font-family="Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif"><defs><marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a9bfdc"/></marker></defs><path transform="translate(34.91 146.62)" d="M0 0L1731.49 0.00" fill="none" stroke="#a9bfdc" stroke-width="6.16" marker-end="url(#m1)"/><path transform="translate(146.57 13.96)" d="M27.93 0H181.53A27.93 27.93 0 0 1 209.45 27.93V27.93A27.93 27.93 0 0 1 181.53 55.85H27.93A27.93 27.93 0 0 1 0 27.93V27.93A27.93 27.93 0 0 1 27.93 0Z" fill="#1e56a0" stroke="none" fill-rule="evenodd"/><text data-slot="1" data-box="146.6,14.0,209.5,55.9" data-size="29.8" data-align="middle" data-anchor="middle" font-size="29.8" font-weight="400" fill="#ffffff" text-anchor="middle"><tspan x="251.33" y="51.49">편집</tspan></text><path transform="translate(235.24 130.56)" d="M0 16.06A16.06 16.06 0 1 0 32.12 16.06A16.06 16.06 0 1 0 0 16.06Z" fill="#ffffff" stroke="#1e56a0" stroke-width="3.69" fill-rule="evenodd"/><text data-slot="7" data-box="127.0,180.1,248.6,86.6" data-size="30.0" data-align="middle" data-anchor="start" font-size="30.0" font-weight="400" fill="#2e3a46" text-anchor="middle"><tspan x="251.28" y="209.51">① IFC 편집</tspan><tspan x="251.28" y="249.13">에이전트</tspan></text><path transform="translate(579.34 13.96)" d="M27.93 0H181.53A27.93 27.93 0 0 1 209.45 27.93V27.93A27.93 27.93 0 0 1 181.53 55.85H27.93A27.93 27.93 0 0 1 0 27.93V27.93A27.93 27.93 0 0 1 27.93 0Z" fill="#1e56a0" stroke="none" fill-rule="evenodd"/><text data-slot="2" data-box="579.3,14.0,209.5,55.9" data-size="29.8" data-align="middle" data-anchor="middle" font-size="29.8" font-weight="400" fill="#ffffff" text-anchor="middle"><tspan x="684.06" y="51.49">설계</tspan></text><path transform="translate(668.01 130.56)" d="M0 16.06A16.06 16.06 0 1 0 32.12 16.06A16.06 16.06 0 1 0 0 16.06Z" fill="#ffffff" stroke="#1e56a0" stroke-width="3.69" fill-rule="evenodd"/><text data-slot="8" data-box="559.8,180.1,248.6,86.6" data-size="30.0" data-align="middle" data-anchor="start" font-size="30.0" font-weight="400" fill="#2e3a46" text-anchor="middle"><tspan x="684.11" y="209.51">② FLOORA</tspan></text><path transform="translate(1012.11 13.96)" d="M27.93 0H181.53A27.93 27.93 0 0 1 209.45 27.93V27.93A27.93 27.93 0 0 1 181.53 55.85H27.93A27.93 27.93 0 0 1 0 27.93V27.93A27.93 27.93 0 0 1 27.93 0Z" fill="#1e56a0" stroke="none" fill-rule="evenodd"/><text data-slot="3" data-box="1012.1,14.0,209.5,55.9" data-size="29.8" data-align="middle" data-anchor="middle" font-size="29.8" font-weight="400" fill="#ffffff" text-anchor="middle"><tspan x="1116.90" y="51.49">성능 예측</tspan></text><path transform="translate(1100.78 130.56)" d="M0 16.06A16.06 16.06 0 1 0 32.12 16.06A16.06 16.06 0 1 0 0 16.06Z" fill="#ffffff" stroke="#1e56a0" stroke-width="3.69" fill-rule="evenodd"/><text data-slot="9" data-box="992.5,180.1,248.6,86.6" data-size="30.0" data-align="middle" data-anchor="start" font-size="30.0" font-weight="400" fill="#2e3a46" text-anchor="middle"><tspan x="1116.85" y="209.51">③ DM-BIM-BEM</tspan></text><path transform="translate(1444.89 13.96)" d="M27.93 0H181.53A27.93 27.93 0 0 1 209.45 27.93V27.93A27.93 27.93 0 0 1 181.53 55.85H27.93A27.93 27.93 0 0 1 0 27.93V27.93A27.93 27.93 0 0 1 27.93 0Z" fill="#1e56a0" stroke="none" fill-rule="evenodd"/><text data-slot="4" data-box="1444.9,14.0,209.5,55.9" data-size="29.8" data-align="middle" data-anchor="middle" font-size="29.8" font-weight="400" fill="#ffffff" text-anchor="middle"><tspan x="1549.64" y="51.49">운영</tspan></text><path transform="translate(1533.56 130.56)" d="M0 16.06A16.06 16.06 0 1 0 32.12 16.06A16.06 16.06 0 1 0 0 16.06Z" fill="#ffffff" stroke="#1e56a0" stroke-width="3.69" fill-rule="evenodd"/><text data-slot="10" data-box="1425.4,180.1,248.6,86.6" data-size="30.0" data-align="middle" data-anchor="start" font-size="30.0" font-weight="400" fill="#2e3a46" text-anchor="middle"><tspan x="1549.69" y="209.51">④ 국책과제</tspan></text></svg></div>
+    <div class="dg"><svg role="img" class="dg-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1794 286" font-family="Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif"><defs><marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a9bfdc"/></marker></defs><path transform="translate(34.91 146.62)" d="M0 0L1731.49 0.00" fill="none" stroke="#a9bfdc" stroke-width="6.16" marker-end="url(#m1)"/><path transform="translate(146.57 13.96)" d="M27.93 0H181.53A27.93 27.93 0 0 1 209.45 27.93V27.93A27.93 27.93 0 0 1 181.53 55.85H27.93A27.93 27.93 0 0 1 0 27.93V27.93A27.93 27.93 0 0 1 27.93 0Z" fill="#1e56a0" stroke="none" fill-rule="evenodd"/><text data-slot="1" data-box="146.6,14.0,209.5,55.9" data-size="29.8" data-align="middle" data-anchor="middle" font-size="29.8" font-weight="400" fill="#ffffff" text-anchor="middle"><tspan x="251.33" y="51.49">편집</tspan></text><path transform="translate(235.24 130.56)" d="M0 16.06A16.06 16.06 0 1 0 32.12 16.06A16.06 16.06 0 1 0 0 16.06Z" fill="#ffffff" stroke="#1e56a0" stroke-width="3.69" fill-rule="evenodd"/><text data-slot="7" data-box="127.0,180.1,248.6,86.6" data-size="30.0" data-align="middle" data-anchor="start" font-size="30.0" font-weight="400" fill="#2e3a46" text-anchor="middle"><tspan x="251.28" y="209.51">1. IFC 편집</tspan><tspan x="251.28" y="249.13">에이전트</tspan></text><path transform="translate(579.34 13.96)" d="M27.93 0H181.53A27.93 27.93 0 0 1 209.45 27.93V27.93A27.93 27.93 0 0 1 181.53 55.85H27.93A27.93 27.93 0 0 1 0 27.93V27.93A27.93 27.93 0 0 1 27.93 0Z" fill="#1e56a0" stroke="none" fill-rule="evenodd"/><text data-slot="2" data-box="579.3,14.0,209.5,55.9" data-size="29.8" data-align="middle" data-anchor="middle" font-size="29.8" font-weight="400" fill="#ffffff" text-anchor="middle"><tspan x="684.06" y="51.49">설계</tspan></text><path transform="translate(668.01 130.56)" d="M0 16.06A16.06 16.06 0 1 0 32.12 16.06A16.06 16.06 0 1 0 0 16.06Z" fill="#ffffff" stroke="#1e56a0" stroke-width="3.69" fill-rule="evenodd"/><text data-slot="8" data-box="559.8,180.1,248.6,86.6" data-size="30.0" data-align="middle" data-anchor="start" font-size="30.0" font-weight="400" fill="#2e3a46" text-anchor="middle"><tspan x="684.11" y="209.51">2. FLOORA</tspan></text><path transform="translate(1012.11 13.96)" d="M27.93 0H181.53A27.93 27.93 0 0 1 209.45 27.93V27.93A27.93 27.93 0 0 1 181.53 55.85H27.93A27.93 27.93 0 0 1 0 27.93V27.93A27.93 27.93 0 0 1 27.93 0Z" fill="#1e56a0" stroke="none" fill-rule="evenodd"/><text data-slot="3" data-box="1012.1,14.0,209.5,55.9" data-size="29.8" data-align="middle" data-anchor="middle" font-size="29.8" font-weight="400" fill="#ffffff" text-anchor="middle"><tspan x="1116.90" y="51.49">성능 예측</tspan></text><path transform="translate(1100.78 130.56)" d="M0 16.06A16.06 16.06 0 1 0 32.12 16.06A16.06 16.06 0 1 0 0 16.06Z" fill="#ffffff" stroke="#1e56a0" stroke-width="3.69" fill-rule="evenodd"/><text data-slot="9" data-box="992.5,180.1,248.6,86.6" data-size="30.0" data-align="middle" data-anchor="start" font-size="30.0" font-weight="400" fill="#2e3a46" text-anchor="middle"><tspan x="1116.85" y="209.51">3. DM-BIM-BEM</tspan></text><path transform="translate(1444.89 13.96)" d="M27.93 0H181.53A27.93 27.93 0 0 1 209.45 27.93V27.93A27.93 27.93 0 0 1 181.53 55.85H27.93A27.93 27.93 0 0 1 0 27.93V27.93A27.93 27.93 0 0 1 27.93 0Z" fill="#1e56a0" stroke="none" fill-rule="evenodd"/><text data-slot="4" data-box="1444.9,14.0,209.5,55.9" data-size="29.8" data-align="middle" data-anchor="middle" font-size="29.8" font-weight="400" fill="#ffffff" text-anchor="middle"><tspan x="1549.64" y="51.49">운영</tspan></text><path transform="translate(1533.56 130.56)" d="M0 16.06A16.06 16.06 0 1 0 32.12 16.06A16.06 16.06 0 1 0 0 16.06Z" fill="#ffffff" stroke="#1e56a0" stroke-width="3.69" fill-rule="evenodd"/><text data-slot="10" data-box="1425.4,180.1,248.6,86.6" data-size="30.0" data-align="middle" data-anchor="start" font-size="30.0" font-weight="400" fill="#2e3a46" text-anchor="middle"><tspan x="1549.69" y="209.51">4. 국책과제</tspan></text></svg></div>
     <div class="dg-cols tl anim-stagger-list" data-anim="stagger-list" style="--n:4"><p>검증 장치를 갖춘 자동 수정으로 모델 품질을 지키는 단계입니다.</p><p>구조화된 설계안을 작은 전용 모델이 만들어 내는 단계입니다.</p><p>초기 설계 모델을 에너지모델까지 자동으로 이어 성능을 예측합니다.</p><p>운영 데이터와 BIM을 디지털트윈으로 묶어 실제 건물에서 검증합니다.</p></div>
     <div class="pg">8</div>
   </section>
@@ -798,10 +798,10 @@ h4,.h4{font-size:22px;line-height:1.3;font-weight:600;margin:0 0 8px}
   <section class="slide" data-title="원문은 아래 링크에서 확인할 수 있습니다">
     <h2 class="title">원문은 아래 링크에서 확인할 수 있습니다</h2>
     <ul class="srcs">
-      <li><span class="no">①</span><div><div class="t">Learning to Edit IFC Building Models: Verifiable Checkers as the Training Signal for Dependency-Aware Editing Agents</div><div class="m"><a href="https://arxiv.org/abs/2611.22307" target="_blank" rel="noopener">arXiv 2611.22307 ↗</a> · 2026. 11. 17.</div></div></li>
-      <li><span class="no">②</span><div><div class="t">FLOORA: A Human-Aligned Domain-Specific Language Model for Architectural Design</div><div class="m"><a href="https://arxiv.org/abs/2609.36064" target="_blank" rel="noopener">arXiv 2609.36064 ↗</a> · 2026. 9. 28.</div></div></li>
-      <li><span class="no">③</span><div><div class="t">A Fully Automated DM-BIM-BEM Pipeline Enabling Graph-Based Intelligence, Interoperability, and Performance-Driven Early Design</div><div class="m"><a href="https://arxiv.org/abs/2601.16813" target="_blank" rel="noopener">arXiv 2601.16813 ↗</a> · Advanced Engineering Informatics 75 (2026)</div></div></li>
-      <li><span class="no">④</span><div><div class="t">E8, 153억 BIM 디지털트윈 건물에너지 국책과제 선정 / 한화 건설부문, AI 활용 건물에너지 효율화 국책과제 참여</div><div class="m"><a href="https://www.mt.co.kr/stock/2026/06/10/2026061009059629576" target="_blank" rel="noopener">머니투데이 더벨 ↗</a> · <a href="https://www.mt.co.kr/estate/2026/08/26/2026082610142091369" target="_blank" rel="noopener">머니투데이 ↗</a></div></div></li>
+      <li><span class="no">01</span><div><div class="t">Learning to Edit IFC Building Models: Verifiable Checkers as the Training Signal for Dependency-Aware Editing Agents</div><div class="m"><a href="https://arxiv.org/abs/2611.22307" target="_blank" rel="noopener">arXiv 2611.22307 ↗</a> · 2026. 11. 17.</div></div></li>
+      <li><span class="no">02</span><div><div class="t">FLOORA: A Human-Aligned Domain-Specific Language Model for Architectural Design</div><div class="m"><a href="https://arxiv.org/abs/2609.36064" target="_blank" rel="noopener">arXiv 2609.36064 ↗</a> · 2026. 9. 28.</div></div></li>
+      <li><span class="no">03</span><div><div class="t">A Fully Automated DM-BIM-BEM Pipeline Enabling Graph-Based Intelligence, Interoperability, and Performance-Driven Early Design</div><div class="m"><a href="https://arxiv.org/abs/2601.16813" target="_blank" rel="noopener">arXiv 2601.16813 ↗</a> · Advanced Engineering Informatics 75 (2026)</div></div></li>
+      <li><span class="no">04</span><div><div class="t">E8, 153억 BIM 디지털트윈 건물에너지 국책과제 선정 / 한화 건설부문, AI 활용 건물에너지 효율화 국책과제 참여</div><div class="m"><a href="https://www.mt.co.kr/stock/2026/06/10/2026061009059629576" target="_blank" rel="noopener">머니투데이 더벨 ↗</a> · <a href="https://www.mt.co.kr/estate/2026/08/26/2026082610142091369" target="_blank" rel="noopener">머니투데이 ↗</a></div></div></li>
     </ul>
     <div class="pg">10</div>
   </section>
@@ -1957,6 +1957,62 @@ h4,.h4{font-size:22px;line-height:1.3;font-weight:600;margin:0 0 8px}
       }, { passive: true });
 
       document.addEventListener('touchcancel', function(){ tracking = false; }, { passive: true });
+    })();
+
+    /* ===== Click & wheel navigation =====
+     * Click anywhere on the slide → next (Shift+click → previous).
+     * Mouse wheel / trackpad scroll down or right → next, up or left → previous.
+     *
+     * Opt out per deck with <body data-click-nav="off"> or data-wheel-nav="off",
+     * or per element with data-no-click (e.g. an interactive chart).
+     * Links, buttons, form fields, the overview grid and the notes drawer keep
+     * their own clicks, and a click that ends a text selection does nothing,
+     * so presenters can still select and copy text.
+     */
+    (function initPointerNav(){
+      var body = document.body;
+      if (body.getAttribute('data-preview') === '1') return;
+      var WHEEL_MIN = 40;        // accumulated delta (px) that counts as one step
+      var WHEEL_COOLDOWN = 650;  // ms to ignore further scroll after a step, so one flick = one slide
+      var SKIP = '.overview, .notes-overlay, a, button, input, textarea, select, label, summary, video, audio, iframe, [contenteditable], [data-no-click], [data-no-swipe]';
+
+      function blocked(target) {
+        return !!(target && target.closest && target.closest(SKIP));
+      }
+      function overlayOpen() {
+        return overview.classList.contains('open');
+      }
+
+      if (body.getAttribute('data-click-nav') !== 'off') {
+        document.addEventListener('click', function(e){
+          if (e.button !== 0 || e.ctrlKey || e.metaKey || e.altKey) return;
+          if (e.defaultPrevented || overlayOpen() || blocked(e.target)) return;
+          var sel = window.getSelection && window.getSelection();
+          if (sel && String(sel).trim()) return;
+          go(e.shiftKey ? idx - 1 : idx + 1);
+        });
+      }
+
+      if (body.getAttribute('data-wheel-nav') !== 'off') {
+        var acc = 0, lockedUntil = 0, resetTimer = 0;
+        document.addEventListener('wheel', function(e){
+          if (e.ctrlKey) return;                       // Ctrl+wheel = browser zoom
+          if (overlayOpen() || blocked(e.target)) return;
+          e.preventDefault();
+          var now = Date.now();
+          if (now < lockedUntil) return;
+          var unit = e.deltaMode === 1 ? 16 : (e.deltaMode === 2 ? 400 : 1);
+          var d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+          acc += d * unit;
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(function(){ acc = 0; }, 200);
+          if (Math.abs(acc) >= WHEEL_MIN) {
+            go(acc > 0 ? idx + 1 : idx - 1);
+            acc = 0;
+            lockedUntil = now + WHEEL_COOLDOWN;
+          }
+        }, { passive: false });
+      }
     })();
 
     // hash deep-link
