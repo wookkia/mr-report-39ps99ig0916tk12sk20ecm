@@ -249,7 +249,7 @@ body.view-report .deck-view{display:none}
     <dl class="titleblock">
       <div><dt>발행</dt><dd>평일 오전 8시</dd></div>
       <div><dt>주제</dt><dd>요일마다 다른 5개 주제</dd></div>
-      <div class="rev"><dt>개정</dt><dd class="mono">최종 갱신 2026-12-02</dd></div>
+      <div class="rev"><dt>개정</dt><dd class="mono">최종 갱신 2026-12-03</dd></div>
     </dl>
   </header>
 
@@ -257,13 +257,109 @@ body.view-report .deck-view{display:none}
     <div class="today-bar">
       <span class="tag">오늘의 리포트</span>
       <button class="rptbtn" id="rptBtn" type="button">📄 원본 리포트 보기</button>
-      <span class="when mono">2026-12-02 (수) &middot; 실무자 의견</span>
+      <span class="when mono">2026-12-03 (목) &middot; 연구개발 동향</span>
     </div>
     <div class="deck-view" id="deckView">
-      <div class="deck-frame"><iframe src="decks/2026-12-02.html" title="오늘 리포트 원문 설명 자료" loading="lazy" allowfullscreen></iframe></div>
-      <div class="deck-tools"><span>클릭·휠·← → 키로 넘깁니다(왼쪽 가장자리 클릭은 이전 장) · 휴대폰은 좌우로 밀기 · F 전체 화면</span><a href="decks/2026-12-02.html" target="_blank" rel="noopener">새 탭에서 크게 보기 ↗</a></div>
+      <div class="deck-frame"><iframe src="decks/2026-12-03.html" title="오늘 리포트 원문 설명 자료" loading="lazy" allowfullscreen></iframe></div>
+      <div class="deck-tools"><span>클릭·휠·← → 키로 넘깁니다(왼쪽 가장자리 클릭은 이전 장) · 휴대폰은 좌우로 밀기 · F 전체 화면</span><a href="decks/2026-12-03.html" target="_blank" rel="noopener">새 탭에서 크게 보기 ↗</a></div>
     </div>
     <div class="today-body report">
+<div class="r-head">
+  <h3>LLM 에이전트가 BIM API를 직접 두드리게 하려면 무엇부터 표준화해야 할까요?</h3>
+  <p class="meta">2026-12-03 (목) &middot; Asia/Seoul &middot; 접근: 관련도 우선 + 최신성 보정(최근 12개월 우선, 신규 3개월 포함) &middot; 소스: arXiv 원문(WebFetch) 3건 &middot; 키워드: BIM, openBIM, 디지털트윈, generative AI construction, BIM quality validation &middot; 중복 제외: 10-29&middot;11-05&middot;11-12&middot;11-19&middot;11-26 회차에서 다룬 문헌</p>
+  <p class="lead">이번 주 BIM 연구개발 분야에서는 논문 세 편을 확인하였습니다. 뮌헨공과대학교(TUM)와 아헨공과대학교(RWTH Aachen) 공동연구팀은 LLM 에이전트가 BIM 도구마다 다르게 짜여 있던 연동 코드를 표준 인터페이스로 묶는 모듈형 아키텍처를 제시하였고, 뉴욕대학교 아부다비(NYU Abu Dhabi) 연구팀은 건물 디지털트윈에 대화형 AI 보조기능을 더한 뒤 사용자 평가로 효과를 확인하였습니다. 싱가포르국립대학교(NUS) 등 연구팀은 건축 규정 준수 검토를 돕는 언어모델을 강화학습으로 다시 훈련해 정확도를 끌어올렸습니다. 그렇다면 이 세 연구는 각각 무엇을 보여주었을까요? 오늘 리포트에서는 그 내용을 자세히 살펴보겠습니다.</p>
+</div>
+<div class="r-sec">
+  <h4><span class="k">01</span> 핵심 요약</h4>
+  <ul>
+    <li><strong>뮌헨공과대학교와 아헨공과대학교 공동연구팀은 LLM 에이전트와 BIM 소프트웨어를 잇는 연동 코드가 도구마다 임시방편으로 짜여 있어 재사용과 비교평가가 어렵다는 문제를 지적하고, MCP(Model Context Protocol) 인터페이스와 BIM API를 분리하는 모듈형 아키텍처를 제시하였습니다.</strong></li>
+    <li>뉴욕대학교 아부다비 연구팀은 건물 디지털트윈에 대화형 AI 보조기능과 적응형 정보 표시를 더해 준실험 사용자 평가를 진행한 결과, 과제 완료 시간과 체감 업무 부담이 기존 화면보다 유의미하게 줄었습니다.</li>
+    <li>싱가포르국립대학교(NUS)&middot;하얼빈공과대학교&middot;NovaCITYNETS 공동연구팀이 개발한 P4IR은 지도 미세조정과 검증자 보상 강화학습(GRPO)을 결합해 건축 규정을 기계검증 가능한 코드로 바꾸는 모델을 다시 훈련한 결과, <strong>트리 편집 거리를 21.3%, 토큰 단위 레벤슈타인 거리를 41.0% 줄였습니다.</strong></li>
+    <li>같은 모델은 제로샷 상태에서도 평균 거짓 양성 개수를 21.60건에서 18.60건으로 줄였고(통계적으로 유의미, p&lt;0.001), Claude Opus 4.5&middot;Qwen-3-Max 등 기존 대형 언어모델을 모든 지표에서 앞질렀습니다.</li>
+  </ul>
+</div>
+<div class="r-sec">
+  <h4><span class="k">02</span> 상세 발견사항</h4>
+
+  <div class="src">
+    <div class="s-name">① MCP 서버 참조 아키텍처 &mdash; 에이전트와 BIM을 잇는 코드, 표준 인터페이스로 묶다</div>
+    <p>LLM 에이전트가 BIM 소프트웨어의 벽&middot;바닥&middot;배관 같은 객체를 직접 읽고 고치게 하려면 둘 사이를 잇는 연동 코드가 필요한데, 지금까지는 이 코드가 도구마다 따로 짜여 있어 한 환경에서 만든 에이전트를 다른 환경으로 옮기기 어려웠습니다.</p>
+    <p>뮌헨공과대학교(TUM)의 Tobias Heimig-Elschner, Changyu Du, Anna Scheuvens, Andr&eacute; Borrmann과 아헨공과대학교(RWTH Aachen)의 Jakob Beetz는 2025년 12월 21일 제출(2026년 3월 28일 수정)한 논문에서, 현재 BIM 쪽 구현이 &lsquo;도구별로 임시방편으로 짜여 있어 환경 간 재사용성&middot;평가&middot;워크플로 이식성을 제한한다&rsquo;는 문제를 지적하였습니다. 이를 풀기 위해 MCP 인터페이스와 BIM API를 명시적 어댑터 계약으로 분리하는 모듈형 참조 아키텍처를 제시하고, IfcOpenShell을 활용해 시제품을 만들었습니다. 이 논문은 2026년 5월 18일부터 20일까지 열린 학술 심포지엄에 채택되었습니다.</p>
+    <p>&rsaquo; 우리 관점 시사점: NeXura CDE가 여러 BIM 저작 도구와 에이전트를 연결하는 기능을 넓힐 때, 도구마다 다른 연동 코드를 새로 짜는 대신 인터페이스와 BIM API를 분리한 어댑터 구조를 먼저 갖추면 이후 도구가 늘어날 때의 재작업 비용을 줄일 수 있다는 근거입니다.</p>
+    <div class="links"><a href="https://arxiv.org/abs/2601.00809" target="_blank" rel="noopener">arXiv &middot; A Modular Reference Architecture for MCP-Servers Enabling Agentic BIM Interaction</a></div>
+  </div>
+
+  <div class="src">
+    <div class="s-name">② 건물 디지털트윈에 대화형 AI를 더하니, 과제 완료 시간과 체감 부담이 함께 줄었습니다</div>
+    <p>건물 디지털트윈 시스템은 보통 기술 전문가를 기준으로 화면이 설계되어 있어, 실내환경품질 등을 직접 들여다봐야 하는 일반 운영 담당자에게는 접근 장벽이 있었습니다.</p>
+    <p>뉴욕대학교 아부다비(NYU Abu Dhabi) S.M.A.R.T. 건설연구그룹의 Leonardo Messi, Erika Anneli P&auml;rn, Juan Diego Casta&ntilde;o Molina, Oleksandr Anyshchenko, Dijar Selami, Peihang Luo, Borja Garc&iacute;a de Soto는 11월 17일 제출한 논문에서, 교내에 배포한 건물 디지털트윈 시스템에 대화형 AI 보조기능&middot;적응형 정보 표시&middot;자동완성 제안 기능을 더한 실험용 화면을 만들었습니다. 통제군&middot;실험군을 나눈 준실험(두 집단 비무작위 배정) 설계로 기존 화면과 비교한 결과, 과제 완료 시간과 체감 업무 부담(지각된 작업 부하) 모두 유의미하게 줄었습니다. 정확도&middot;사용성도 개선되었으나, 보정한 유의성 기준은 넘지 못하였습니다.</p>
+    <p>&rsaquo; 우리 관점 시사점: NeXura CDE 화면에 대화형 AI 보조기능을 더할 때는 정확도 지표 하나만으로 효과를 판단하기보다, 과제 완료 시간&middot;체감 업무 부담처럼 실제 사용자가 느끼는 부담을 함께 측정해야 개선 효과를 제대로 확인할 수 있다는 근거입니다.</p>
+    <div class="links"><a href="https://arxiv.org/abs/2611.22350" target="_blank" rel="noopener">arXiv &middot; An AI-Driven Assistant for Human-Centric Building Digital Twin Systems: Design, Implementation, and Comparative User Evaluation</a></div>
+  </div>
+
+  <div class="src">
+    <div class="s-name">③ P4IR &mdash; 검증자 보상으로 다시 훈련한 모델, 싱가포르 건축 규정 검토에서 기존 모델을 앞지르다</div>
+    <p>건축 규정을 기계가 검증할 수 있는 코드로 자동 변환하는 과제는 대형 언어모델이 사람이 쓴 규정 문장을 얼마나 정확한 논리 구조로 바꾸는지가 관건인데, 지금까지는 모델이 만든 결과에 거짓 양성(실제로는 문제가 없는데 위반으로 잘못 판정하는 경우)이 많다는 한계가 있었습니다.</p>
+    <p>싱가포르국립대학교(NUS)의 Justin K.W. Yeoh, 하얼빈공과대학교의 Jack Wei Lun Shi&middot;Minghao Dang, NovaCITYNETS의 Wawan Solihin 등 연구팀은 6월 21일 제출(10월 29일 수정)한 논문에서, 지도 미세조정(SFT)과 외부 검증자의 판정을 보상으로 쓰는 강화학습(GRPO)을 결합한 2단계 프레임워크 P4IR을 제시하였습니다. 싱가포르의 하수도&middot;위생공사(SSW)&middot;지표수 배수(SWD)&middot;화재 규정 등 실제 프로젝트 732건(훈련 664건, 테스트 68건)으로 평가한 결과, 생성한 규정 코드의 트리 편집 거리가 29.24에서 23.00으로(<strong>21.3% 개선</strong>), 토큰 단위 레벤슈타인 거리가 602.44에서 355.27로(<strong>41.0% 개선</strong>) 줄었습니다. 평균 거짓 양성 개수도 21.60건에서 18.60건으로 줄었고(표준편차 23.87&rarr;18.00, p&lt;0.001), 제로샷 상태로도 Claude Opus 4.5&middot;Qwen-3-Max 등 기존 최상위 모델을 모든 지표에서 앞질렀습니다.</p>
+    <p>&rsaquo; 우리 관점 시사점: 규정 준수 검토용 모델을 사람이 만든 정답 예시만으로 미세조정하는 대신, 외부 검증자의 판정을 보상으로 쓰는 강화학습을 더하면 거짓 양성을 줄이면서 정확도도 함께 올릴 수 있다는 근거이므로, NeXura의 품질검토&middot;규정검토 보조 기능에도 같은 검증자 보상 경로를 검토할 만합니다.</p>
+    <div class="links"><a href="https://arxiv.org/abs/2606.22402" target="_blank" rel="noopener">arXiv &middot; Reinforcement Learning to Improve Large Language Model-Based Automated Code Compliance Systems</a></div>
+  </div>
+
+  <p>또한, 이 세 연구는 에이전트가 BIM에 더 깊이 들어갈수록 연결 방식&middot;사용자 경험&middot;결과 신뢰성을 각각 따로 다듬어야 한다는 흐름을 보여주고 있습니다.</p>
+</div>
+<div class="r-sec">
+  <h4><span class="k">03</span> 시사점 / 액션 아이디어</h4>
+  <p>앞서 살펴본 내용에 따르면, LLM 에이전트가 BIM에 연결되는 방식은 표준 인터페이스&middot;사용자 경험&middot;규정 검증 신뢰성이라는 세 층위에서 각각 따로 다듬어지고 있다는 것을 확인할 수 있는데요, 그렇다면 우리는 이 흐름에서 무엇을 먼저 갖춰야 할까요? 바로 &lsquo;연결 표준화&rsquo;와 &lsquo;검증자 보상 경로&rsquo;입니다.</p>
+  <ul>
+    <li><b>NeXura CDE가 여러 BIM 저작 도구와 에이전트를 연결하는 기능을 넓힐 때는, MCP 인터페이스와 각 도구의 API를 분리하는 어댑터 구조를 먼저 설계해 도구가 늘어날 때의 재작업 비용을 줄일 필요가 있습니다.</b></li>
+    <li>예를 들어 대화형 AI 보조기능을 CDE 화면에 더한다면, <b>정확도 지표만 보지 않고 과제 완료 시간&middot;체감 업무 부담을 함께 측정해 실제 개선 효과를 확인할 필요가 있습니다.</b></li>
+    <li>품질검토&middot;규정검토 보조 기능이 있다면, <b>사람이 만든 예시만으로 미세조정하는 대신 검증자 판정을 보상으로 쓰는 강화학습 경로를 검토해 거짓 양성을 줄이면서 정확도를 함께 올릴 필요가 있습니다.</b></li>
+  </ul>
+</div>
+<div class="r-sec">
+  <h4><span class="k">04</span> 이번 조사 방법 개선 제안</h4>
+  <ul>
+    <li><b>논문 PDF의 본문 수치를 WebFetch로 확인할 때는 arxiv.org/pdf/&lt;ID&gt; 대신 arxiv.org/html/&lt;ID&gt; HTML 변환판을 먼저 시도합니다.</b> 이번 회차에 PDF는 바이너리 압축 때문에 본문 추출이 번번이 막혔지만, HTML 변환판에서는 저자 소속&middot;수치를 바로 읽을 수 있었습니다. &rarr; 반영함</li>
+    <li><b>WebFetch가 요약한 저자 소속은 그대로 신뢰하지 않고 저자명으로 다시 검색해 확인합니다.</b> 이번 회차에 한 저자(Jakob Beetz)의 소속을 WebFetch가 실제와 다른 대학으로 잘못 추정한 사례를 발견해, 별도 검색으로 바로잡았습니다(아헨공과대학교/RWTH Aachen이 맞음). &rarr; 반영함</li>
+    <li>arXiv ID 앞 네 자리(YYMM)와 실제 제출일이 다시 한번 어긋나는 사례를 확인했습니다(4D/5D 디지털트윈 비용추정 논문은 ID 2511이지만 검토 결과 2025년 11월 4일 제출로, 이번 회차 12개월 기준에서 제외하였습니다). 11월 26일에 이미 반영한 &lsquo;ID뿐 아니라 Submitted 날짜를 함께 확인&rsquo; 습관이 이번에도 유효하였습니다.</li>
+  </ul>
+</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>요일별 분석 주제</h2><span class="rule"></span><span class="sec-hint">요일을 눌러 지난 리포트 보기</span></div>
+    <div class="week">
+      <button type="button" class="day" data-dow="월"><span class="d">월</span><span class="t">BIM 업계 동향</span><span class="m">전문지·뉴스 브리핑</span><span class="cnt" hidden></span></button>
+      <button type="button" class="day" data-dow="화"><span class="d">화</span><span class="t">입찰·수주 동향</span><span class="m">나라장터·KAIA 공고</span><span class="cnt" hidden></span></button>
+      <button type="button" class="day" data-dow="수"><span class="d">수</span><span class="t">실무자 의견</span><span class="m">커뮤니티 인사이트</span><span class="cnt" hidden></span></button>
+      <button type="button" class="day on" data-dow="목"><span class="d">목</span><span class="t">연구개발 동향</span><span class="m">Scholar·AURIC 논문</span><span class="cnt" hidden></span></button>
+      <button type="button" class="day" data-dow="금"><span class="d">금</span><span class="t">역량강화 인사이트</span><span class="m">전문가 연설 분석</span><span class="cnt" hidden></span></button>
+    </div>
+    <div class="day-reports" id="dayReports" hidden>
+      <div class="dr-head"><span id="drTitle"></span><button type="button" class="dr-close" id="drClose" title="닫기">✕</button></div>
+      <ul class="dr-list" id="drList"></ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>동작 방식</h2><span class="rule"></span></div>
+    <div class="flow">
+      <div class="step"><span class="n">1</span><div class="st">조사</div><p class="sp">평일 아침, 그날 요일 주제로 웹과 공공 데이터를 조사해 리포트를 씁니다.</p></div>
+      <div class="step"><span class="n">2</span><div class="st">게시</div><p class="sp">새 리포트를 이 페이지 맨 위에 올리고 지난 리포트는 아래로 옮깁니다.</p></div>
+      <div class="step"><span class="n">3</span><div class="st">열람</div><p class="sp">PC에서는 Chrome에 바로 열리고, 다른 기기에서는 이 주소로 봅니다.</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>지난 리포트</h2><span class="rule"></span></div>
+    <details class="arch">
+      <summary>지난 리포트 전체 보기 (최신순)</summary>
+      <div class="arch-item">
+        <details class="sub-arch">
+          <summary>2026-12-02 (수) &middot; 실무자 의견 파악 &mdash; Revit 확장을 만들 때 실무자들은 왜 점점 Claude나 Cursor부터 켤까요?</summary>
+<p class="deck-link"><a href="decks/2026-12-02.html" target="_blank" rel="noopener">🖥 원문 설명 자료 보기 ↗</a></p>
+          <div class="body">
 <div class="r-head">
   <h3>Revit 확장을 만들 때 실무자들은 왜 점점 Claude나 Cursor부터 켤까요?</h3>
   <p class="meta">2026-12-02 (수) &middot; Asia/Seoul &middot; 조사범위: 비정량(최근 활성 게시물&middot;스레드 기준, 10월 5일&sim;12월 1일) &middot; 소스: pyRevit 공식 포럼(discourse.pyrevitlabs.io, 직접 조회)&middot;pyRevit GitHub 이슈(직접 조회)&middot;DC인사이드 건설정보모델링(BIM) 마이너 갤러리(직접 조회)&middot;한국BIM평가원 공지게시판(직접 조회) &middot; 키워드: BIM, Revit, openBIM</p>
@@ -324,37 +420,9 @@ body.view-report .deck-view{display:none}
     <li>GrabCAD&middot;Autodesk Community는 이번 회차에도 직접 조회(403)와 검색 모두 구체적인 새 글을 찾지 못했습니다. 다음 회차에는 pyRevit GitHub 이슈처럼 날짜가 명확한 개발자 커뮤니티(GitHub Discussions 등)를 검색 대상에 추가해 봅니다.</li>
   </ul>
 </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-h"><h2>요일별 분석 주제</h2><span class="rule"></span><span class="sec-hint">요일을 눌러 지난 리포트 보기</span></div>
-    <div class="week">
-      <button type="button" class="day" data-dow="월"><span class="d">월</span><span class="t">BIM 업계 동향</span><span class="m">전문지·뉴스 브리핑</span><span class="cnt" hidden></span></button>
-      <button type="button" class="day" data-dow="화"><span class="d">화</span><span class="t">입찰·수주 동향</span><span class="m">나라장터·KAIA 공고</span><span class="cnt" hidden></span></button>
-      <button type="button" class="day on" data-dow="수"><span class="d">수</span><span class="t">실무자 의견</span><span class="m">커뮤니티 인사이트</span><span class="cnt" hidden></span></button>
-      <button type="button" class="day" data-dow="목"><span class="d">목</span><span class="t">연구개발 동향</span><span class="m">Scholar·AURIC 논문</span><span class="cnt" hidden></span></button>
-      <button type="button" class="day" data-dow="금"><span class="d">금</span><span class="t">역량강화 인사이트</span><span class="m">전문가 연설 분석</span><span class="cnt" hidden></span></button>
-    </div>
-    <div class="day-reports" id="dayReports" hidden>
-      <div class="dr-head"><span id="drTitle"></span><button type="button" class="dr-close" id="drClose" title="닫기">✕</button></div>
-      <ul class="dr-list" id="drList"></ul>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-h"><h2>동작 방식</h2><span class="rule"></span></div>
-    <div class="flow">
-      <div class="step"><span class="n">1</span><div class="st">조사</div><p class="sp">평일 아침, 그날 요일 주제로 웹과 공공 데이터를 조사해 리포트를 씁니다.</p></div>
-      <div class="step"><span class="n">2</span><div class="st">게시</div><p class="sp">새 리포트를 이 페이지 맨 위에 올리고 지난 리포트는 아래로 옮깁니다.</p></div>
-      <div class="step"><span class="n">3</span><div class="st">열람</div><p class="sp">PC에서는 Chrome에 바로 열리고, 다른 기기에서는 이 주소로 봅니다.</p></div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-h"><h2>지난 리포트</h2><span class="rule"></span></div>
-    <details class="arch">
-      <summary>지난 리포트 전체 보기 (최신순)</summary>
+          </div>
+        </details>
+      </div>
       <div class="arch-item">
         <details class="sub-arch">
           <summary>2026-12-01 (화) &middot; 입찰&middot;수주 동향 &mdash; 사전규격 의견마감이 오늘인 BIM 공고, 정식 입찰은 왜 한 건도 안 보일까요?</summary>
@@ -5559,7 +5627,7 @@ body.view-report .deck-view{display:none}
 
   <footer>
     MORNING ROUTINE CONSOLE · v1 · Asia/Seoul<br>
-    자동 조사 → 게시 → 알림 파이프라인 · 소스: 요일별 모닝루틴 플레이북 · 최종 갱신 2026-12-02
+    자동 조사 → 게시 → 알림 파이프라인 · 소스: 요일별 모닝루틴 플레이북 · 최종 갱신 2026-12-03
   </footer>
 </div>
 <button class="pdfbtn" id="pdfBtn" title="오늘 리포트를 PDF로 저장 (인쇄 → PDF로 저장)">🖨 PDF 저장</button>
