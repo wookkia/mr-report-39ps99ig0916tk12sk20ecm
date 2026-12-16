@@ -249,7 +249,7 @@ body.view-report .deck-view{display:none}
     <dl class="titleblock">
       <div><dt>발행</dt><dd>평일 오전 8시</dd></div>
       <div><dt>주제</dt><dd>요일마다 다른 5개 주제</dd></div>
-      <div class="rev"><dt>개정</dt><dd class="mono">최종 갱신 2026-12-15</dd></div>
+      <div class="rev"><dt>개정</dt><dd class="mono">최종 갱신 2026-12-16</dd></div>
     </dl>
   </header>
 
@@ -257,13 +257,116 @@ body.view-report .deck-view{display:none}
     <div class="today-bar">
       <span class="tag">오늘의 리포트</span>
       <button class="rptbtn" id="rptBtn" type="button">📄 원본 리포트 보기</button>
-      <span class="when mono">2026-12-15 (화) &middot; 입찰&middot;수주 동향</span>
+      <span class="when mono">2026-12-16 (수) &middot; 실무자 의견 파악</span>
     </div>
     <div class="deck-view" id="deckView">
-      <div class="deck-frame"><iframe src="decks/2026-12-15.html" title="오늘 리포트 원문 설명 자료" loading="lazy" allowfullscreen></iframe></div>
-      <div class="deck-tools"><span>클릭·휠·← → 키로 넘깁니다(왼쪽 가장자리 클릭은 이전 장) · 휴대폰은 좌우로 밀기 · F 전체 화면</span><a href="decks/2026-12-15.html" target="_blank" rel="noopener">새 탭에서 크게 보기 ↗</a></div>
+      <div class="deck-frame"><iframe src="decks/2026-12-16.html" title="오늘 리포트 원문 설명 자료" loading="lazy" allowfullscreen></iframe></div>
+      <div class="deck-tools"><span>클릭·휠·← → 키로 넘깁니다(왼쪽 가장자리 클릭은 이전 장) · 휴대폰은 좌우로 밀기 · F 전체 화면</span><a href="decks/2026-12-16.html" target="_blank" rel="noopener">새 탭에서 크게 보기 ↗</a></div>
     </div>
     <div class="today-body report">
+<div class="r-head">
+  <h3>pyRevit 에이전트는 &lsquo;BIM용 MCP 10계명&rsquo;을 얼마나 지키고 있을까요?</h3>
+  <p class="meta">2026-12-16 (수) &middot; Asia/Seoul &middot; 조사범위: 비정량(최근 활성 게시물&middot;이슈 기준, 12월 9일&sim;12월 15일) &middot; 소스: pyRevit 공식 포럼(discourse.pyrevitlabs.io, 직접 조회)&middot;pyRevit GitHub 이슈 트래커(github.com/pyrevitlabs/pyRevit/issues, 직접 조회)&middot;한국BIM평가원 공지게시판(직접 조회)&middot;DC인사이드 건설정보모델링(BIM) 마이너 갤러리(직접 조회)&middot;Autodesk Community&middot;GrabCAD(WebSearch, 이번 구간 새 내용 없음) &middot; 키워드: BIM, Revit, openBIM, MCP, agent</p>
+  <p class="lead">지난 한 주 사이 pyRevit 깃허브 저장소에는 AI 에이전트 관련 이슈가 10여 건 새로 올라왔습니다. 그 가운데 유지보수자 jmcouffin은 12월 15일, Revit API 개발자 Chuong Ho가 발표한 &lsquo;BIM에서 MCP 서버를 효과적으로 쓰기 위한 10가지 규칙&rsquo;에 자신들의 에이전트 런타임이 어디까지 맞는지 하나씩 대조해 보았습니다. 같은 주 실무자 atis-s는 에이전트가 아직 파일 저장조차 하지 못한다는 점을 짚었고, Wurschdhaud는 지난 10월부터 이어진 포럼 논의를 정리해 다음 작업 후보 목록으로 옮겼습니다. 그렇다면 pyRevit 에이전트는 지금 어디까지 와 있을까요? 오늘 리포트에서는 그 내용을 자세히 살펴보겠습니다.</p>
+</div>
+<div class="r-sec">
+  <h4><span class="k">01</span> 핵심 요약</h4>
+  <ul>
+    <li><strong>pyRevit 유지보수자 jmcouffin은 12월 15일, 외부 개발자 Chuong Ho가 발표한 &lsquo;BIM용 MCP 10계명&rsquo;을 기준으로 자사 에이전트 런타임을 점검하는 RFC(이슈 #4472)를 올렸는데, 열 가지 규칙 가운데 제대로 지켜지는 것은 한두 개뿐이었고 &lsquo;완료된 작업을 측정하라&rsquo;는 열 번째 규칙은 전혀 지켜지지 않고 있었습니다.</strong></li>
+    <li>실무자 atis-s는 12월 14일 이슈(#4467)에서, pyRevit MCP 서버가 모든 작업을 하나의 열린 트랜잭션 안에서 실행하는 탓에 에이전트가 파일 저장이나 중앙과 동기화 같은 요청을 아예 처리하지 못한다고 지적하였습니다.</li>
+    <li>Wurschdhaud는 12월 11일 이슈(#4441)에서, 10월 5일 열린 포럼 스레드 &lsquo;pyRevit Agent MCP&rsquo;에 쌓인 요청을 스킬 폴더&middot;OAuth 연동 등 다섯 가지 항목으로 정리하였습니다.</li>
+    <li>jmcouffin의 점검에서 곧바로 고칠 수 있던 항목(문서별 고유 키, 결과 크기 제한, 실행 기록에 시간&middot;사용자 추가)은 PR(#4473)로 이미 구현되어 1,204개 테스트를 통과하였습니다.</li>
+    <li>한국BIM평가원은 12월 9일 2026년 정시 3회 BIM전문가 2급 실기시험 합격자를 발표하였고, DC인사이드 건설정보모델링(BIM) 마이너 갤러리는 11월 22일 이후 이번에도 새 글이 없었습니다.</li>
+  </ul>
+</div>
+<div class="r-sec">
+  <h4><span class="k">02</span> 상세 발견사항</h4>
+
+  <div class="src">
+    <div class="s-name">① RFC #4472 &mdash; pyRevit 에이전트, &lsquo;BIM용 MCP 10계명&rsquo;에 자신을 대조해보다</div>
+    <p>pyRevit 7부터 내장된 MCP 에이전트는 지난 10월부터 포럼에서 실무자들이 Claude나 Cursor를 직접 연결해 써 온 기능입니다. 에이전트가 건드리면 안 되는 함수를 가려내는 안전장치 논의도 11월부터 함께 이어져 왔습니다.</p>
+    <p>Revit API&middot;Dynamo용 애드인을 여럿 공개해 온 개발자 Chuong Ho(활동명 chuongmep)는 BIM 분야에서 MCP 서버를 효과적으로 쓰기 위한 열 가지 규칙을 발표하였습니다. &lsquo;MCP는 다리이지 뇌가 아니다&rsquo;, &lsquo;쓰기 전에는 반드시 읽기부터&rsquo;, &lsquo;모든 쓰기는 검증과 승인을 거친다&rsquo;, &lsquo;완료된 작업을 측정하라&rsquo; 등이 포함됩니다. pyRevit 유지보수자 jmcouffin은 12월 15일 이 열 가지 규칙을 자신들의 에이전트 런타임에 하나씩 대조하는 RFC(이슈 #4472)를 올렸습니다. 대부분의 규칙은 &lsquo;불완전&rsquo;으로 표시되었고, 실제 작업 약 30건으로 꾸준히 검증하는 절차가 없는 열 번째 규칙은 아예 지켜지지 않고 있었습니다.</p>
+    <p>jmcouffin은 곧바로 고칠 수 있는 항목부터 처리하였습니다. 실행마다 프로세스 단위로 구분되는 고유 문서 키를 부여하고, 인라인 결과를 32KB&middot;출력을 8KB로 제한하며, 실행 기록에 클라이언트&middot;사용자&middot;UTC 시간을 남기는 개선을 담은 PR(#4473)이 Revit 2026.1에서 IronPython 2.7.12&middot;3.4.2 두 버전으로 <strong>1,204개</strong> 테스트를 모두 통과하였고, 지금은 유지보수자 승인을 기다리고 있습니다.</p>
+    <p>&rsaquo; 우리 관점 시사점: 외부에서 검증된 체크리스트를 자사 제품에 그대로 대조해 부족한 항목을 순서대로 고쳐나가는 이 방식은, NeXura가 CDE&middot;품질검토 에이전트를 내놓기 전에 같은 성격의 자체 점검표를 마련해 둘 근거가 됩니다.</p>
+    <p class="meta">※ pyRevit GitHub 이슈 트래커를 직접 조회해 확인하였습니다.</p>
+    <div class="links"><a href="https://github.com/pyrevitlabs/pyRevit/issues/4472" target="_blank" rel="noopener">GitHub &middot; pyrevitlabs/pyRevit Issue #4472 (RFC: Apply the 10 BIM MCP rules to the pyRevit agent runtime)</a></div>
+  </div>
+
+  <div class="src">
+    <div class="s-name">② 이슈 #4467 &mdash; 에이전트는 아직 파일을 저장하지 못합니다</div>
+    <p>pyRevit MCP 서버는 사용자가 에이전트에게 맡긴 스크립트를 모두 하나의 열린 트랜잭션 안에서 실행합니다. 모델을 고치는 짧은 작업에는 문제가 없지만, 문서 전체를 다루는 작업에는 한계가 있습니다.</p>
+    <p>실무자 atis-s는 12월 14일 이슈(#4467)에서 이 한계를 구체적으로 짚었습니다. 사용자가 에이전트에게 &ldquo;파일을 저장해 줘&rdquo;나 &ldquo;중앙과 동기화해 줘&rdquo;라고 요청해도, Revit은 &ldquo;API 클라이언트가 연 트랜잭션 단계가 있는 동안에는 이 작업이 허용되지 않는다&rdquo;는 오류만 돌려줍니다. 지금은 PostCommand로 우회하는 방법이 있지만, 결과를 돌려받을 수 없고 대화형으로 처리할 수도 없어 오류를 추적하기도 어렵습니다.</p>
+    <p>atis-s는 save_document&middot;save_as&middot;sync_with_central&middot;reload_latest 네 가지를 트랜잭션 밖에서 실행하는 전용 작업으로 따로 만들고, 사용자가 설정 화면에서 하나씩 켜고 끌 수 있게 하며, 기존의 사용자 승인&middot;자동 정책을 그대로 따르게 하자고 제안하였습니다.</p>
+    <p>&rsaquo; 우리 관점 시사점: AI 에이전트에게 &lsquo;모델을 바꾸는&rsquo; 권한만 열어 주고 &lsquo;저장하고 넘기는&rsquo; 권한은 아직 열지 못한 이 사례는, NeXura가 에이전트에 쓰기 권한을 설계할 때도 변경과 저장(동기화)을 서로 다른 안전 단계로 나눠야 한다는 점을 보여줍니다.</p>
+    <p class="meta">※ pyRevit GitHub 이슈 트래커를 직접 조회해 확인하였습니다.</p>
+    <div class="links"><a href="https://github.com/pyrevitlabs/pyRevit/issues/4467" target="_blank" rel="noopener">GitHub &middot; pyrevitlabs/pyRevit Issue #4467 (MCP agent: allow Save / Save As / Sync with Central / Reload Latest)</a></div>
+  </div>
+
+  <div class="src">
+    <div class="s-name">③ 이슈 #4441 &mdash; 포럼에 쌓인 요청을 다음 작업 후보로 정리</div>
+    <p>10월 5일 ccrosley가 포럼에 연 &lsquo;pyRevit Agent MCP&rsquo; 스레드는 두 달 넘게 실무자들의 Claude 연동 경험과 요청이 쌓여 온 자리입니다(지난 리포트들에서도 짚은 자리입니다).</p>
+    <p>Wurschdhaud는 12월 11일 이슈(#4441)를 열어 이 스레드에 쌓인 요청을 정리하였습니다. 확장과 함께 배포되는 스킬 폴더와 스킬 관리 화면, 에이전트가 pyRevit 기본 도구와 rpw 라이브러리를 그대로 쓰도록 넓히는 방안, Revit 안에서 사용자에게 입력을 직접 요청하거나 패널의 커스텀 버튼을 실행하는 상호작용, 한 번 쓰고 버리는 작업을 에이전트가 스스로 버튼과 스크립트로 바꿔 재사용 가능한 확장으로 만드는 기능, 그리고 11월 27일 Daniel Taylor가 제안한 MCP 사양의 OAuth 디스커버리로 API 키 없이 Claude를 바로 연결하는 방안까지 다섯 가지 항목으로 묶었습니다. Wurschdhaud는 이 글이 확정된 로드맵이 아니라 아이디어 모음이라고 못박았습니다.</p>
+    <p>&rsaquo; 우리 관점 시사점: 포럼의 자유로운 요청을 담당자가 정기적으로 걸러 공식 작업 목록으로 옮기는 이 절차는, NeXura도 사용자 커뮤니티의 의견을 제품 로드맵으로 연결하는 창구를 상설화할 필요가 있다는 근거가 됩니다.</p>
+    <p class="meta">※ pyRevit GitHub 이슈 트래커와 포럼 스레드를 직접 조회해 확인하였습니다.</p>
+    <div class="links"><a href="https://github.com/pyrevitlabs/pyRevit/issues/4441" target="_blank" rel="noopener">GitHub &middot; pyrevitlabs/pyRevit Issue #4441 (Agent: collection of ideas from the Agent MCP forum thread)</a><a href="https://discourse.pyrevitlabs.io/t/pyrevit-agent-mcp-pyrevit-7" target="_blank" rel="noopener">pyRevit 포럼 &middot; pyRevit Agent MCP [pyRevit 7]</a></div>
+  </div>
+
+  <p>그 밖에, pyRevit 포럼에서는 11월 20일 공개된 &lsquo;Section Box Navigator&rsquo; 확장이 3D 미리보기에서 구획 상자를 직접 끌어 레벨&middot;그리드에 달라붙게 하는 기능을 더하였고, 이용자 Denver-22가 보고한 Revit 2027 링크 미표시 문제는 &lsquo;링크된 레벨&middot;그리드 포함&rsquo; 옵션을 켜는 것으로 해결되었습니다. 한국BIM평가원은 12월 9일 2026년 정시 3회 BIM전문가 2급 실기시험 합격자를 발표하였습니다. DC인사이드 건설정보모델링(BIM) 마이너 갤러리는 11월 22일 이후 이번에도 새 글이 없었고, Autodesk Community의 &lsquo;Autodesk Assistant 삭제 요청&rsquo; 게시물과 GrabCAD&middot;Reddit&middot;LinkedIn은 검색으로도 지난 회차(12월 9일)보다 새로워진 내용을 찾지 못하였습니다.</p>
+
+</div>
+<div class="r-sec">
+  <h4><span class="k">03</span> 시사점 / 액션 아이디어</h4>
+  <p>앞서 살펴본 내용에 따르면, pyRevit 에이전트는 외부 체크리스트로 스스로를 점검하고 포럼의 요청을 공식 작업으로 옮기면서도 저장이라는 기본 동작조차 아직 풀지 못한 상태라는 것을 확인할 수 있는데요, 그렇다면 NeXura는 이 간극에서 무엇을 먼저 준비해야 할까요? 바로 에이전트가 모델을 &lsquo;바꾸는&rsquo; 단계뿐 아니라 &lsquo;저장하고 넘기는&rsquo; 단계까지 책임지는 구조를 갖추는 일입니다.</p>
+  <ul>
+    <li>Chuong Ho의 10계명처럼 외부에서 검증된 기준으로 자사 에이전트 기능을 대조해보는 방식은, <b>NeXura도 CDE&middot;품질검토 에이전트를 내놓기 전에 같은 방식의 자체 점검표를 만들어 둘 근거가 됩니다.</b></li>
+    <li>atis-s가 지적한 &lsquo;트랜잭션 때문에 저장을 못 한다&rsquo;는 문제는, <b>NeXura가 에이전트에 쓰기 권한을 줄 때도 변경과 저장(동기화)을 서로 다른 안전 단계로 설계해야 한다는 점을 보여줍니다.</b></li>
+    <li>Wurschdhaud가 정리한 &lsquo;일회성 작업을 재사용 가능한 확장으로 바꾸는&rsquo; 아이디어는, <b>NeXura 에이전트도 한 번 쓰고 버리는 자동화보다 반복해서 쌓이는 도구로 설계해 둘 만합니다.</b></li>
+  </ul>
+</div>
+<div class="r-sec">
+  <h4><span class="k">04</span> 이번 조사 방법 개선 제안</h4>
+  <ul>
+    <li>pyRevit GitHub 이슈 트래커(최신순)를 이번 회차에 처음 직접 조회하니, 포럼 스레드 자체에는 12월 들어 새 댓글이 한 건뿐이었던 반면 같은 기간 이슈&middot;PR에는 훨씬 구체적인 움직임이 날짜&middot;작성자와 함께 올라와 있었습니다. <b>다음 회차부터 pyRevit 공식 포럼과 함께 GitHub 이슈 트래커를 상시 보조 소스로 추가합니다.</b> &rarr; 반영함</li>
+    <li>GrabCAD(grabcad.com/questions)는 이번 회차 직접 조회가 403으로 막혀 WebSearch로 전환하였으나, BIM&middot;Revit 관련 새 글을 찾지 못하였습니다. <b>GrabCAD 403 발생 시 검색으로 전환하는 처리를 명시합니다.</b> &rarr; 반영함</li>
+    <li>Autodesk Community의 &lsquo;Autodesk Assistant 삭제 요청&rsquo; 게시물은 검색 결과가 지난 회차(12월 9일)에 이미 다룬 42표 수치&middot;불만 내용을 그대로 재인용하는 것으로 확인되어, 새 투표&middot;새 글이 없으면 다시 싣지 않는 기존 원칙을 이번에도 따랐습니다.</li>
+  </ul>
+</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>요일별 분석 주제</h2><span class="rule"></span><span class="sec-hint">요일을 눌러 지난 리포트 보기</span></div>
+    <div class="week">
+      <button type="button" class="day" data-dow="월"><span class="d">월</span><span class="t">BIM 업계 동향</span><span class="m">전문지·뉴스 브리핑</span><span class="cnt" hidden></span></button>
+      <button type="button" class="day" data-dow="화"><span class="d">화</span><span class="t">입찰·수주 동향</span><span class="m">나라장터·KAIA 공고</span><span class="cnt" hidden></span></button>
+      <button type="button" class="day on" data-dow="수"><span class="d">수</span><span class="t">실무자 의견</span><span class="m">커뮤니티 인사이트</span><span class="cnt" hidden></span></button>
+      <button type="button" class="day" data-dow="목"><span class="d">목</span><span class="t">연구개발 동향</span><span class="m">Scholar&middot;AURIC 논문</span><span class="cnt" hidden></span></button>
+      <button type="button" class="day" data-dow="금"><span class="d">금</span><span class="t">역량강화 인사이트</span><span class="m">전문가 연설 분석</span><span class="cnt" hidden></span></button>
+    </div>
+    <div class="day-reports" id="dayReports" hidden>
+      <div class="dr-head"><span id="drTitle"></span><button type="button" class="dr-close" id="drClose" title="닫기">✕</button></div>
+      <ul class="dr-list" id="drList"></ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>동작 방식</h2><span class="rule"></span></div>
+    <div class="flow">
+      <div class="step"><span class="n">1</span><div class="st">조사</div><p class="sp">평일 아침, 그날 요일 주제로 웹과 공공 데이터를 조사해 리포트를 씁니다.</p></div>
+      <div class="step"><span class="n">2</span><div class="st">게시</div><p class="sp">새 리포트를 이 페이지 맨 위에 올리고 지난 리포트는 아래로 옮깁니다.</p></div>
+      <div class="step"><span class="n">3</span><div class="st">열람</div><p class="sp">PC에서는 Chrome에 바로 열리고, 다른 기기에서는 이 주소로 봅니다.</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>지난 리포트</h2><span class="rule"></span></div>
+    <details class="arch">
+      <summary>지난 리포트 전체 보기 (최신순)</summary>
+      <div class="arch-item">
+        <details class="sub-arch">
+          <summary>2026-12-15 (화) &middot; 입찰&middot;수주 동향 &mdash; 가덕도신공항건설공단은 왜 지금 BIM 시스템 운영 용역의 사전규격을 냈을까요?</summary>
+<p class="deck-link"><a href="decks/2026-12-15.html" target="_blank" rel="noopener">🖥 원문 설명 자료 보기 ↗</a></p>
+          <div class="body">
 <div class="r-head">
   <h3>가덕도신공항건설공단은 왜 지금 BIM 시스템 운영 용역의 사전규격을 냈을까요?</h3>
   <p class="meta">2026-12-15 (화) &middot; Asia/Seoul &middot; 조사범위: 최근 21일(2026-11-24~12-15) &middot; 1차 소스: 나라장터 입찰공고정보서비스&middot;사전규격정보서비스(Open API 자동수집) &middot; 입찰공고 <b>76건</b> + 사전규격(예고) <b>19건</b>, 건설접점 자동판정을 1차 제안으로 두고 재검토 &middot; 보조: LH 전자조달(ebid.lh.or.kr) 사전규격 목록 직접조회(신규 BIM&middot;공간정보 사업 없음), 한국도로공사(ebid.ex.co.kr)는 응답 지연으로 검색 전환, 한국수자원공사(ebid.kwater.or.kr)는 목록 미확인으로 검색 전환 &middot; 키워드: BIM, 건설정보모델링, 디지털트윈, 스마트건설, 3차원설계, 공간정보, CIM, 설계자동화, BIM설계, BIM용역, BIM구축, 공간정보플랫폼, GIS DB</p>
@@ -324,37 +427,9 @@ body.view-report .deck-view{display:none}
     <li>LH 전자조달 사전규격 목록을 다시 직접 조회하였으나 이번 구간에는 BIM&middot;공간정보 관련 신규 사업이 없었습니다. 한국도로공사는 응답 지연, 한국수자원공사는 목록 내용 미확인으로 각각 검색으로 전환하였는데, 기존 폴백 방식이 이번에도 유효하였습니다.</li>
   </ul>
 </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-h"><h2>요일별 분석 주제</h2><span class="rule"></span><span class="sec-hint">요일을 눌러 지난 리포트 보기</span></div>
-    <div class="week">
-      <button type="button" class="day" data-dow="월"><span class="d">월</span><span class="t">BIM 업계 동향</span><span class="m">전문지·뉴스 브리핑</span><span class="cnt" hidden></span></button>
-      <button type="button" class="day on" data-dow="화"><span class="d">화</span><span class="t">입찰·수주 동향</span><span class="m">나라장터·KAIA 공고</span><span class="cnt" hidden></span></button>
-      <button type="button" class="day" data-dow="수"><span class="d">수</span><span class="t">실무자 의견</span><span class="m">커뮤니티 인사이트</span><span class="cnt" hidden></span></button>
-      <button type="button" class="day" data-dow="목"><span class="d">목</span><span class="t">연구개발 동향</span><span class="m">Scholar&middot;AURIC 논문</span><span class="cnt" hidden></span></button>
-      <button type="button" class="day" data-dow="금"><span class="d">금</span><span class="t">역량강화 인사이트</span><span class="m">전문가 연설 분석</span><span class="cnt" hidden></span></button>
-    </div>
-    <div class="day-reports" id="dayReports" hidden>
-      <div class="dr-head"><span id="drTitle"></span><button type="button" class="dr-close" id="drClose" title="닫기">✕</button></div>
-      <ul class="dr-list" id="drList"></ul>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-h"><h2>동작 방식</h2><span class="rule"></span></div>
-    <div class="flow">
-      <div class="step"><span class="n">1</span><div class="st">조사</div><p class="sp">평일 아침, 그날 요일 주제로 웹과 공공 데이터를 조사해 리포트를 씁니다.</p></div>
-      <div class="step"><span class="n">2</span><div class="st">게시</div><p class="sp">새 리포트를 이 페이지 맨 위에 올리고 지난 리포트는 아래로 옮깁니다.</p></div>
-      <div class="step"><span class="n">3</span><div class="st">열람</div><p class="sp">PC에서는 Chrome에 바로 열리고, 다른 기기에서는 이 주소로 봅니다.</p></div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-h"><h2>지난 리포트</h2><span class="rule"></span></div>
-    <details class="arch">
-      <summary>지난 리포트 전체 보기 (최신순)</summary>
+          </div>
+        </details>
+      </div>
       <div class="arch-item">
         <details class="sub-arch">
           <summary>2026-12-14 (월) &middot; BIM 업계 동향 &mdash; 한국BIM학회장은 AI 시대에 BIM이 왜 더 중요해진다고 말했을까요?</summary>
@@ -6163,7 +6238,7 @@ body.view-report .deck-view{display:none}
 
   <footer>
     MORNING ROUTINE CONSOLE · v1 · Asia/Seoul<br>
-    자동 조사 → 게시 → 알림 파이프라인 · 소스: 요일별 모닝루틴 플레이북 · 최종 갱신 2026-12-15
+    자동 조사 → 게시 → 알림 파이프라인 · 소스: 요일별 모닝루틴 플레이북 · 최종 갱신 2026-12-16
   </footer>
 </div>
 <button class="pdfbtn" id="pdfBtn" title="오늘 리포트를 PDF로 저장 (인쇄 → PDF로 저장)">🖨 PDF 저장</button>
