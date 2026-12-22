@@ -294,7 +294,7 @@ body.view-report .deck-view{display:none}
     <div class="s-name">② pyRevit Agent MCP &mdash; AI 코딩 에이전트로 Revit 확장 만들기</div>
     <p>pyRevit은 실무자들이 파이썬으로 Revit을 자동화하는 오픈소스 확장이며, 최근 포럼에서는 AI 코딩 에이전트를 Revit 확장 개발에 쓰는 사례가 자주 올라오고 있습니다.</p>
     <p>크리스 크로슬리(Chris Crosley)는 지난 10월 5일 로만 골레프가 만든 &lsquo;pyRevit Agent MCP&rsquo; 서버를 포럼에 소개하였습니다. 이 서버는 로컬 네임드 파이프(named pipe)로 Revit과 통신하며, Claude&middot;Codex&middot;Cursor 등 MCP를 지원하는 코딩 에이전트가 Revit 모델을 읽고 고칠 수 있게 합니다. 읽기 전용, 승인 필수, 자동 실행 세 가지 보안 정책을 둘 수 있습니다. 크로슬리는 명령 히스토리와 세션 정보를 보여줄 도킹 패널이 필요하다고 요청하였고, 애런 럼플(Aaron Rumple)은 Claude MCP로 도구를 자동으로 만들고 관리해 본 경험을 공유하였으며, 대니얼 테일러(Daniel Taylor)는 API 키 없이 연결하는 OAuth 발견 메커니즘을 제안하였습니다. 워스트하우드(Wurschdhaud)는 지난 12월 11일 이 논의에서 나온 아이디어를 모아 깃허브 이슈 #4441로 정리하였는데, 확장을 통한 스킬 배포, 패널 버튼으로 도구 실행, 에이전트가 만든 버튼을 재사용 가능한 도구로 전환하는 방식 등이 담겼습니다. pyRevit 저장소에는 22일에도 &lsquo;pyrevit agent&rsquo; 명령의 실행 결과 손실, &lsquo;pyrevit caches clear&rsquo;가 경고 없이 Revit을 종료하는 문제 등 CLI 관련 이슈 여러 건이 새로 올라왔습니다. pyRevit은 지난 11월 15일 7.1.0을 출시해 Revit 2023부터 2027까지 지원 범위를 넓히고 에이전트 실행의 안정성을 높였습니다.</p>
-    <p>&rsaquo; 우리 관점 시사점: 포럼 논의가 두 달 만에 구체적인 깃허브 이슈로 옮겨가는 속도는, NeXura가 유사한 에이전트 연동 기능을 열 때 실무자 요청을 얼마나 빨리 기능으로 반영해야 하는지 보여주는 기준점이 됩니다.</p>
+    <p>&rsaquo; 우리 관점 시사점: 포럼 논의가 두 달 만에 구체적인 깃허브 이슈로 옮겨가는 속도는, 유사한 에이전트 연동 기능을 열 때 실무자 요청을 얼마나 빨리 기능으로 반영해야 하는지 보여주는 기준점이 됩니다.</p>
     <div class="links"><a href="https://discourse.pyrevitlabs.io/t/pyrevit-agent-mcp-pyrevit-7/10591" target="_blank" rel="noopener">pyRevit Forums &middot; pyRevit Agent MCP [pyRevit 7]</a><a href="https://github.com/pyrevitlabs/pyRevit/issues/4441" target="_blank" rel="noopener">GitHub &middot; Agent: collection of ideas from the Agent MCP forum thread (Issue #4441)</a><a href="https://discourse.pyrevitlabs.io/t/pyrevit-7-1-0-is-out/10756" target="_blank" rel="noopener">pyRevit Forums &middot; pyRevit 7.1.0 is out</a></div>
   </div>
 
@@ -307,7 +307,7 @@ body.view-report .deck-view{display:none}
 </div>
 <div class="r-sec">
   <h4><span class="k">03</span> 시사점 / 액션 아이디어</h4>
-  <p>앞서 살펴본 내용에 따르면 실무자들은 라이선스 비용을 줄이면서도 모델 접근성과 자동화 기능은 그대로 유지하려는 방향으로 움직이고 있다는 것을 확인할 수 있는데요, 뷰어 모드가 사라진 자리는 웹 뷰어와 공유 뷰가, 반복 작업은 AI 에이전트가 메우려는 모습입니다. 그렇다면 NeXura는 이 흐름에서 무엇을 챙겨야 할까요? 바로 가벼운 모델 접근권과 에이전트 연동 창구를 함께 준비하는 일입니다.</p>
+  <p>앞서 살펴본 내용에 따르면 실무자들은 라이선스 비용을 줄이면서도 모델 접근성과 자동화 기능은 그대로 유지하려는 방향으로 움직이고 있다는 것을 확인할 수 있는데요, 뷰어 모드가 사라진 자리는 웹 뷰어와 공유 뷰가, 반복 작업은 AI 에이전트가 메우려는 모습입니다. 그렇다면 우리는 이 흐름에서 무엇을 챙겨야 할까요? 바로 가벼운 모델 접근권과 에이전트 연동 창구를 함께 준비하는 일입니다.</p>
   <ul>
     <li>Revit 뷰어 모드 공백처럼, <b>NeXura CDE에도 전체 라이선스 없이 모델을 가볍게 열어볼 수 있는 기능을 갖추면 라이선스 비용에 민감한 고객에게 대안이 될 수 있습니다.</b></li>
     <li>pyRevit Agent MCP처럼 코딩 에이전트가 모델을 직접 조작하는 방식이 실무에 자리잡고 있어, <b>NeXura 품질검토 기능에도 에이전트가 접근할 수 있는 연동 창구를 열어 두면 좋겠습니다.</b></li>
