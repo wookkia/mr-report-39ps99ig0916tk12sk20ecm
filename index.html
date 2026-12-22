@@ -249,7 +249,7 @@ body.view-report .deck-view{display:none}
     <dl class="titleblock">
       <div><dt>발행</dt><dd>평일 오전 8시</dd></div>
       <div><dt>주제</dt><dd>요일마다 다른 5개 주제</dd></div>
-      <div class="rev"><dt>개정</dt><dd class="mono">최종 갱신 2026-12-22</dd></div>
+      <div class="rev"><dt>개정</dt><dd class="mono">최종 갱신 2026-12-23</dd></div>
     </dl>
   </header>
 
@@ -257,13 +257,104 @@ body.view-report .deck-view{display:none}
     <div class="today-bar">
       <span class="tag">오늘의 리포트</span>
       <button class="rptbtn" id="rptBtn" type="button">📄 원본 리포트 보기</button>
-      <span class="when mono">2026-12-22 (화) &middot; 입찰&middot;수주 동향</span>
+      <span class="when mono">2026-12-23 (수) &middot; 실무자 의견</span>
     </div>
     <div class="deck-view" id="deckView">
-      <div class="deck-frame"><iframe src="decks/2026-12-22.html" title="오늘 리포트 원문 설명 자료" loading="lazy" allowfullscreen></iframe></div>
-      <div class="deck-tools"><span>클릭·휠·← → 키로 넘깁니다(왼쪽 가장자리 클릭은 이전 장) · 휴대폰은 좌우로 밀기 · F 전체 화면</span><a href="decks/2026-12-22.html" target="_blank" rel="noopener">새 탭에서 크게 보기 ↗</a></div>
+      <div class="deck-frame"><iframe src="decks/2026-12-23.html" title="오늘 리포트 원문 설명 자료" loading="lazy" allowfullscreen></iframe></div>
+      <div class="deck-tools"><span>클릭·휠·← → 키로 넘깁니다(왼쪽 가장자리 클릭은 이전 장) · 휴대폰은 좌우로 밀기 · F 전체 화면</span><a href="decks/2026-12-23.html" target="_blank" rel="noopener">새 탭에서 크게 보기 ↗</a></div>
     </div>
     <div class="today-body report">
+<div class="r-head">
+  <h3>오토데스크가 Revit 2027의 뷰어 모드를 없애자 실무자들은 어떤 대안을 찾고 있을까요?</h3>
+  <p class="meta">2026-12-23 (수) &middot; Asia/Seoul &middot; 소스: Autodesk Community 포럼(직접 조회 403 &rarr; WebSearch 스니펫 기반), 오토데스크 공식 지원문서(직접 조회 403 &rarr; WebSearch 스니펫 기반), pyRevit 포럼&middot;GitHub 이슈 트래커(WebFetch 직접 조회), 한국BIM평가원 공지게시판(WebFetch 직접 조회), DC인사이드 BIM 마이너 갤러리(새 글 유무만 확인) &middot; 키워드: BIM, Revit, openBIM</p>
+  <p class="lead">지난 9월 30일 오토데스크 커뮤니티(Autodesk Community) 포럼에는 Revit 2027에서 뷰어 모드(Viewer Mode)가 사라졌다는 글이 올라왔고, 오토데스크는 지난 17일 공식 지원 문서로 이 사실을 확정하였습니다. 같은 기간 pyRevit 포럼에서는 AI 코딩 에이전트로 Revit을 조작하는 &lsquo;pyRevit Agent MCP&rsquo; 논의가 이어지며 지난 11일 깃허브(GitHub) 이슈로 정리되었고, 한국BIM평가원은 2027년부터 BIM전문가 1급 시험 방식을 바꾼다고 공지하였습니다. 그렇다면 실무자들은 사라진 뷰어 모드를 대신해 무엇을 찾고 있을까요? 오늘 리포트에서는 그 내용을 자세히 살펴보겠습니다.</p>
+</div>
+<div class="r-sec">
+  <h4><span class="k">01</span> 핵심 요약</h4>
+  <ul>
+    <li><strong>오토데스크는 지난 17일 공식 지원 문서를 통해 Revit 2027부터 뷰어 모드를 라이선스&middot;보안 위험을 이유로 지원하지 않는다고 확정하였습니다.</strong> 지난 9월 30일 오토데스크 커뮤니티 포럼에 올라온 대안 모색 글에는 온라인 뷰어가 느리고 번거롭다는 불만이 이어졌습니다.</li>
+    <li><strong>pyRevit 포럼에서는 로만 골레프(Roman Golev)가 만든 &lsquo;pyRevit Agent MCP&rsquo;를 두고 논의가 이어졌고, 12월 11일에는 이 논의에서 나온 아이디어를 모은 깃허브 이슈(#4441)가 올라왔습니다.</strong> pyRevit 저장소에는 22일에도 명령줄 도구(CLI) 관련 이슈 여러 건이 새로 올라와 개발이 이어지고 있음을 보여주었습니다.</li>
+    <li>한국BIM평가원은 12월 4일 2027년 BIM전문가 1급 시험을 정기 52회부터 면접시험에서 서술형 시험으로 바꾼다고 공지하였습니다. 세부 기준은 내년 1월 중 별도로 안내할 예정입니다.</li>
+    <li>DC인사이드 BIM 마이너 갤러리는 지난 11월 22일 이후 새 글이 올라오지 않았습니다.</li>
+  </ul>
+</div>
+<div class="r-sec">
+  <h4><span class="k">02</span> 상세 발견사항</h4>
+
+  <div class="src">
+    <div class="s-name">① Revit 2027 뷰어 모드 제거 &mdash; 실무자들의 불만과 대안 모색</div>
+    <p>Revit 뷰어 모드는 그동안 별도 라이선스 없이 모델을 열어 볼 수 있는 방법(저장은 불가)으로, 많은 설계&middot;시공 회사가 가끔 모델을 확인해야 하는 관계자에게 전체 라이선스를 주지 않고도 접근권을 주는 용도로 써 왔습니다.</p>
+    <p>오토데스크 커뮤니티(Autodesk Community) 포럼의 Revit Architecture 게시판에는 지난 9월 30일 &lsquo;2027 Revit Viewer Mode Removed - Looking for alternatives&rsquo;라는 글이 올라와 대안을 묻는 논의가 이어졌습니다. 글쓴이는 오토데스크가 2027 버전부터 뷰어 모드를 포함하지 않은 데 대해 &ldquo;disappointed (and a little angry)&rdquo;라고 적었으며, 온라인 뷰어는 업로드 과정이 번거롭고 모델을 충분히 살펴보기에는 부족하다고 지적하였습니다. 오토데스크는 지난 17일 공식 지원 문서(&lsquo;Autodesk Viewer mode is missing in Revit 2027&rsquo;)를 통해 라이선스&middot;보안 위험을 이유로 뷰어 모드를 2027 버전부터 지원하지 않는다고 확정하였고, 대안으로 브라우저에서 쓰는 오토데스크 뷰어(Autodesk Viewer), Revit에서 바로 게시하는 공유 뷰(Shared Views), NWD로 변환해 보는 내비스웍스 프리덤(Navisworks Freedom), 오토데스크 포르마(Autodesk Forma)를 안내하였습니다.</p>
+    <p class="meta">※ 두 글 모두 WebFetch 직접 조회가 403으로 막혀 WebSearch 스니펫 기반으로 인용하였습니다.</p>
+    <p>&rsaquo; 우리 관점 시사점: 모델을 가끔 열어보기만 하면 되는 이해관계자에게 전체 라이선스 없이 접근권을 주는 문제는, NeXura의 CDE&middot;뷰어 기능이 바로 겨냥할 수 있는 수요입니다.</p>
+    <div class="links"><a href="https://forums.autodesk.com/t5/revit-architecture-forum/2027-revit-viewer-mode-removed-looking-for-alternatives/td-p/14284283" target="_blank" rel="noopener">Autodesk Community &middot; 2027 Revit Viewer Mode Removed - Looking for alternatives</a><a href="https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/Viewer-mode-is-missing-for-Revit-2027.html" target="_blank" rel="noopener">Autodesk 공식 지원문서 &middot; Autodesk Viewer mode is missing in Revit 2027</a></div>
+  </div>
+
+  <div class="src">
+    <div class="s-name">② pyRevit Agent MCP &mdash; AI 코딩 에이전트로 Revit 확장 만들기</div>
+    <p>pyRevit은 실무자들이 파이썬으로 Revit을 자동화하는 오픈소스 확장이며, 최근 포럼에서는 AI 코딩 에이전트를 Revit 확장 개발에 쓰는 사례가 자주 올라오고 있습니다.</p>
+    <p>크리스 크로슬리(Chris Crosley)는 지난 10월 5일 로만 골레프가 만든 &lsquo;pyRevit Agent MCP&rsquo; 서버를 포럼에 소개하였습니다. 이 서버는 로컬 네임드 파이프(named pipe)로 Revit과 통신하며, Claude&middot;Codex&middot;Cursor 등 MCP를 지원하는 코딩 에이전트가 Revit 모델을 읽고 고칠 수 있게 합니다. 읽기 전용, 승인 필수, 자동 실행 세 가지 보안 정책을 둘 수 있습니다. 크로슬리는 명령 히스토리와 세션 정보를 보여줄 도킹 패널이 필요하다고 요청하였고, 애런 럼플(Aaron Rumple)은 Claude MCP로 도구를 자동으로 만들고 관리해 본 경험을 공유하였으며, 대니얼 테일러(Daniel Taylor)는 API 키 없이 연결하는 OAuth 발견 메커니즘을 제안하였습니다. 워스트하우드(Wurschdhaud)는 지난 12월 11일 이 논의에서 나온 아이디어를 모아 깃허브 이슈 #4441로 정리하였는데, 확장을 통한 스킬 배포, 패널 버튼으로 도구 실행, 에이전트가 만든 버튼을 재사용 가능한 도구로 전환하는 방식 등이 담겼습니다. pyRevit 저장소에는 22일에도 &lsquo;pyrevit agent&rsquo; 명령의 실행 결과 손실, &lsquo;pyrevit caches clear&rsquo;가 경고 없이 Revit을 종료하는 문제 등 CLI 관련 이슈 여러 건이 새로 올라왔습니다. pyRevit은 지난 11월 15일 7.1.0을 출시해 Revit 2023부터 2027까지 지원 범위를 넓히고 에이전트 실행의 안정성을 높였습니다.</p>
+    <p>&rsaquo; 우리 관점 시사점: 포럼 논의가 두 달 만에 구체적인 깃허브 이슈로 옮겨가는 속도는, NeXura가 유사한 에이전트 연동 기능을 열 때 실무자 요청을 얼마나 빨리 기능으로 반영해야 하는지 보여주는 기준점이 됩니다.</p>
+    <div class="links"><a href="https://discourse.pyrevitlabs.io/t/pyrevit-agent-mcp-pyrevit-7/10591" target="_blank" rel="noopener">pyRevit Forums &middot; pyRevit Agent MCP [pyRevit 7]</a><a href="https://github.com/pyrevitlabs/pyRevit/issues/4441" target="_blank" rel="noopener">GitHub &middot; Agent: collection of ideas from the Agent MCP forum thread (Issue #4441)</a><a href="https://discourse.pyrevitlabs.io/t/pyrevit-7-1-0-is-out/10756" target="_blank" rel="noopener">pyRevit Forums &middot; pyRevit 7.1.0 is out</a></div>
+  </div>
+
+  <div class="src">
+    <div class="s-name">③ 그 밖의 소식 &mdash; BIM전문가 시험 개편과 DC인사이드 근황</div>
+    <p>한국BIM평가원은 12월 4일 2027년도 BIM전문가 시험일정을 공지하면서, 1급 시험을 정기 52회(2027년 5월)부터 면접시험에서 서술형 시험으로 바꾼다고 밝혔습니다. 세부 출제기준은 내년 1월 중 별도로 안내한다고 하였습니다. DC인사이드 BIM 마이너 갤러리는 지난 11월 22일 &lsquo;현대건설 기술교육원 BIM 관련 질문&rsquo; 글 이후 새 글이 올라오지 않아, 이번 회차에는 새 글 유무만 확인하였습니다.</p>
+    <div class="links"><a href="https://www.bimkorea.or.kr/board/read.jsp?id=11630&amp;code=bimnotice" target="_blank" rel="noopener">한국BIM평가원 &middot; 2027년도 BIM전문가 시험일정 및 변경사항 안내</a></div>
+  </div>
+
+</div>
+<div class="r-sec">
+  <h4><span class="k">03</span> 시사점 / 액션 아이디어</h4>
+  <p>앞서 살펴본 내용에 따르면 실무자들은 라이선스 비용을 줄이면서도 모델 접근성과 자동화 기능은 그대로 유지하려는 방향으로 움직이고 있다는 것을 확인할 수 있는데요, 뷰어 모드가 사라진 자리는 웹 뷰어와 공유 뷰가, 반복 작업은 AI 에이전트가 메우려는 모습입니다. 그렇다면 NeXura는 이 흐름에서 무엇을 챙겨야 할까요? 바로 가벼운 모델 접근권과 에이전트 연동 창구를 함께 준비하는 일입니다.</p>
+  <ul>
+    <li>Revit 뷰어 모드 공백처럼, <b>NeXura CDE에도 전체 라이선스 없이 모델을 가볍게 열어볼 수 있는 기능을 갖추면 라이선스 비용에 민감한 고객에게 대안이 될 수 있습니다.</b></li>
+    <li>pyRevit Agent MCP처럼 코딩 에이전트가 모델을 직접 조작하는 방식이 실무에 자리잡고 있어, <b>NeXura 품질검토 기능에도 에이전트가 접근할 수 있는 연동 창구를 열어 두면 좋겠습니다.</b></li>
+  </ul>
+</div>
+<div class="r-sec">
+  <h4><span class="k">04</span> 이번 조사 방법 개선 제안</h4>
+  <ul>
+    <li>오토데스크 커뮤니티 포럼의 개별 게시물과 오토데스크 공식 지원문서 모두 WebFetch 직접 조회가 403으로 막혔습니다. <b>Autodesk Community(forums.autodesk.com)도 GrabCAD와 같은 방식으로 직접 조회가 막히면 바로 WebSearch 스니펫 기반으로 전환합니다.</b> &rarr; 반영함</li>
+  </ul>
+</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>요일별 분석 주제</h2><span class="rule"></span><span class="sec-hint">요일을 눌러 지난 리포트 보기</span></div>
+    <div class="week">
+      <button type="button" class="day" data-dow="월"><span class="d">월</span><span class="t">BIM 업계 동향</span><span class="m">전문지&middot;뉴스 브리핑</span><span class="cnt" hidden></span></button>
+      <button type="button" class="day" data-dow="화"><span class="d">화</span><span class="t">입찰&middot;수주 동향</span><span class="m">나라장터&middot;KAIA 공고</span><span class="cnt" hidden></span></button>
+      <button type="button" class="day on" data-dow="수"><span class="d">수</span><span class="t">실무자 의견</span><span class="m">커뮤니티 인사이트</span><span class="cnt" hidden></span></button>
+      <button type="button" class="day" data-dow="목"><span class="d">목</span><span class="t">연구개발 동향</span><span class="m">Scholar&middot;AURIC 논문</span><span class="cnt" hidden></span></button>
+      <button type="button" class="day" data-dow="금"><span class="d">금</span><span class="t">역량강화 인사이트</span><span class="m">전문가 연설 분석</span><span class="cnt" hidden></span></button>
+    </div>
+    <div class="day-reports" id="dayReports" hidden>
+      <div class="dr-head"><span id="drTitle"></span><button type="button" class="dr-close" id="drClose" title="닫기">✕</button></div>
+      <ul class="dr-list" id="drList"></ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>동작 방식</h2><span class="rule"></span></div>
+    <div class="flow">
+      <div class="step"><span class="n">1</span><div class="st">조사</div><p class="sp">평일 아침, 그날 요일 주제로 웹과 공공 데이터를 조사해 리포트를 씁니다.</p></div>
+      <div class="step"><span class="n">2</span><div class="st">게시</div><p class="sp">새 리포트를 이 페이지 맨 위에 올리고 지난 리포트는 아래로 옮깁니다.</p></div>
+      <div class="step"><span class="n">3</span><div class="st">열람</div><p class="sp">PC에서는 Chrome에 바로 열리고, 다른 기기에서는 이 주소로 봅니다.</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>지난 리포트</h2><span class="rule"></span></div>
+    <details class="arch">
+      <summary>지난 리포트 전체 보기 (최신순)</summary>
+      <div class="arch-item">
+        <details class="sub-arch">
+          <summary>2026-12-22 (화) &middot; 입찰&middot;수주 동향 &mdash; 가덕도신공항의 BIM 시스템 운영 용역은 사전규격에서 정식 공고로 넘어갔을까요?</summary>
+<p class="deck-link"><a href="decks/2026-12-22.html" target="_blank" rel="noopener">🖥 원문 설명 자료 보기 ↗</a></p>
+          <div class="body">
 <div class="r-head">
   <h3>가덕도신공항의 BIM 시스템 운영 용역은 사전규격에서 정식 공고로 넘어갔을까요?</h3>
   <p class="meta">2026-12-22 (화) &middot; Asia/Seoul &middot; 조사범위: 최근 21일(2026-12-01~12-22) &middot; 1차 소스: 나라장터 입찰공고정보서비스&middot;사전규격정보서비스(Open API 자동수집) &middot; 입찰공고 <b>84건</b> + 사전규격(예고) <b>13건</b>, 건설접점 자동판정을 1차 제안으로 두고 전건 재검토 &middot; 보조: LH 전자조달(ebid.lh.or.kr) 사전규격 목록 직접조회(신규 BIM&middot;공간정보 사업 없음), 한국도로공사(ebid.ex.co.kr)는 접속 실패로 검색 전환, 한국수자원공사(ebid.kwater.or.kr)는 목록 내용 미확인으로 검색 전환 &middot; 키워드: BIM, 건설정보모델링, 디지털트윈, 스마트건설, 3차원설계, 공간정보, CIM, 설계자동화, BIM설계, BIM용역, BIM구축, 공간정보플랫폼</p>
@@ -324,37 +415,9 @@ body.view-report .deck-view{display:none}
     <li>한국건설기술연구원의 스마트건설 스타트업 액셀러레이팅 용역이 11월 5일 공고의 마감일(12월 16일)에 같은 이름으로 다시 공고된 사례를 확인하였습니다. <b>이전 회차 마감 이후 한 달 안에 같은 사업명이 다시 입찰공고로 올라오면 &lsquo;유찰 후 재공고 가능성&rsquo;을 본문에 한 줄로 표시합니다.</b> &rarr; 반영함</li>
   </ul>
 </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-h"><h2>요일별 분석 주제</h2><span class="rule"></span><span class="sec-hint">요일을 눌러 지난 리포트 보기</span></div>
-    <div class="week">
-      <button type="button" class="day" data-dow="월"><span class="d">월</span><span class="t">BIM 업계 동향</span><span class="m">전문지&middot;뉴스 브리핑</span><span class="cnt" hidden></span></button>
-      <button type="button" class="day on" data-dow="화"><span class="d">화</span><span class="t">입찰&middot;수주 동향</span><span class="m">나라장터&middot;KAIA 공고</span><span class="cnt" hidden></span></button>
-      <button type="button" class="day" data-dow="수"><span class="d">수</span><span class="t">실무자 의견</span><span class="m">커뮤니티 인사이트</span><span class="cnt" hidden></span></button>
-      <button type="button" class="day" data-dow="목"><span class="d">목</span><span class="t">연구개발 동향</span><span class="m">Scholar&middot;AURIC 논문</span><span class="cnt" hidden></span></button>
-      <button type="button" class="day" data-dow="금"><span class="d">금</span><span class="t">역량강화 인사이트</span><span class="m">전문가 연설 분석</span><span class="cnt" hidden></span></button>
-    </div>
-    <div class="day-reports" id="dayReports" hidden>
-      <div class="dr-head"><span id="drTitle"></span><button type="button" class="dr-close" id="drClose" title="닫기">✕</button></div>
-      <ul class="dr-list" id="drList"></ul>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-h"><h2>동작 방식</h2><span class="rule"></span></div>
-    <div class="flow">
-      <div class="step"><span class="n">1</span><div class="st">조사</div><p class="sp">평일 아침, 그날 요일 주제로 웹과 공공 데이터를 조사해 리포트를 씁니다.</p></div>
-      <div class="step"><span class="n">2</span><div class="st">게시</div><p class="sp">새 리포트를 이 페이지 맨 위에 올리고 지난 리포트는 아래로 옮깁니다.</p></div>
-      <div class="step"><span class="n">3</span><div class="st">열람</div><p class="sp">PC에서는 Chrome에 바로 열리고, 다른 기기에서는 이 주소로 봅니다.</p></div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-h"><h2>지난 리포트</h2><span class="rule"></span></div>
-    <details class="arch">
-      <summary>지난 리포트 전체 보기 (최신순)</summary>
+          </div>
+        </details>
+      </div>
       <div class="arch-item">
         <details class="sub-arch">
           <summary>2026-12-21 (월) &middot; BIM 업계 동향 &mdash; 국가철도공단은 BIM 국제인증을 갱신하며 무엇을 새로 갖췄을까요?</summary>
@@ -6492,7 +6555,7 @@ body.view-report .deck-view{display:none}
 
   <footer>
     MORNING ROUTINE CONSOLE · v1 · Asia/Seoul<br>
-    자동 조사 → 게시 → 알림 파이프라인 · 소스: 요일별 모닝루틴 플레이북 · 최종 갱신 2026-12-22
+    자동 조사 → 게시 → 알림 파이프라인 · 소스: 요일별 모닝루틴 플레이북 · 최종 갱신 2026-12-23
   </footer>
 </div>
 <button class="pdfbtn" id="pdfBtn" title="오늘 리포트를 PDF로 저장 (인쇄 → PDF로 저장)">🖨 PDF 저장</button>
